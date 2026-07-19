@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   shortDescription: string;
   fullDescription: string;
-  image: string;
+  image?: string;
   techStack: string[];
   features: string[];
   liveUrl?: string;

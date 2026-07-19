@@ -2,6 +2,19 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
+    id: 'bima-putra-wisata',
+    title: 'Bima Putra Wisata',
+    shortDescription: 'Website bisnis untuk Bima Putra Wisata yang menghadirkan informasi layanan perjalanan dalam satu pengalaman web yang mudah diakses.',
+    fullDescription: 'Website Bima Putra Wisata merupakan proyek website bisnis di bidang perjalanan dan pariwisata. Proyek ini menempatkan informasi layanan serta identitas bisnis dalam kanal digital yang dapat diakses calon pelanggan.\n\nCatatan: Detail stack dan fitur internal tidak dicantumkan agar portofolio tetap akurat terhadap informasi yang dapat diverifikasi secara publik.',
+    techStack: ['Business Website', 'Travel & Tourism'],
+    liveUrl: 'https://bimaputrawisata.com/',
+    features: [
+      'Website profil bisnis untuk layanan perjalanan',
+      'Informasi layanan yang terpusat dalam satu kanal digital',
+      'Akses langsung ke situs publik Bima Putra Wisata'
+    ]
+  },
+  {
     id: 'biam-learning',
     title: 'Halo Biam!',
     shortDescription: 'Aplikasi kuis edukasi anak dengan arsitektur state terpusat dan logika scoring independen.',

@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
 const CustomCursor = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
   useEffect(() => {
     const mouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY
-      });
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -34,17 +34,19 @@ const CustomCursor = () => {
       window.removeEventListener('mousemove', mouseMove);
       window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, []);
+  }, [mouseX, mouseY]);
 
   const springConfig = { damping: 25, stiffness: 150 };
-  const cursorX = useSpring(mousePosition.x - 4, springConfig);
-  const cursorY = useSpring(mousePosition.y - 4, springConfig);
+  const cursorX = useSpring(mouseX, springConfig);
+  const cursorY = useSpring(mouseY, springConfig);
+
+  if (shouldReduceMotion) return null;
 
   return (
     <>
       {/* Main Cursor Dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
+        className="hidden lg:block fixed top-0 left-0 -ml-1 -mt-1 w-2 h-2 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
         style={{
           x: cursorX,
           y: cursorY,
@@ -56,10 +58,10 @@ const CustomCursor = () => {
       
       {/* Subtle Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 w-10 h-10 border border-white/20 rounded-full pointer-events-none z-[9998]"
+        className="hidden lg:block fixed top-0 left-0 -ml-5 -mt-5 w-10 h-10 border border-white/20 rounded-full pointer-events-none z-[9998]"
         style={{
-          x: mousePosition.x - 20,
-          y: mousePosition.y - 20,
+          x: mouseX,
+          y: mouseY,
         }}
         animate={{
           scale: isHovering ? 1.5 : 1,

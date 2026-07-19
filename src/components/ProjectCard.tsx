@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import type { Project } from '../types';
-import { ExternalLink, Code } from 'lucide-react';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { SpotlightCard, ShimmerButton } from './PremiumEffects';
 
 interface ProjectCardProps {
@@ -16,27 +16,23 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
       className="group rounded-2xl bg-zinc-900 border border-white/5 overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(129,140,248,0.15)] hover:border-indigo-500/20 transition-all duration-500"
     >
       <SpotlightCard className="w-full h-full">
-      {/* Project Image */}
+      {/* Project visual */}
       <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.05]">
-        <img 
-          src={project.image} 
-          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 scale-100 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
-          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50 mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">View Project</span>
-          <div className="flex gap-4">
-            {project.githubUrl && (
-              <a href={project.githubUrl} className="p-4 bg-white text-black rounded-full transition-transform hover:scale-110 active:scale-95">
-                <Code size={20} />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a href={project.liveUrl} className="p-4 bg-white text-black rounded-full transition-transform hover:scale-110 active:scale-95">
-                <ExternalLink size={20} />
-              </a>
-            )}
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`Tampilan proyek ${project.title}`}
+            className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 scale-100 group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(129,140,248,0.32),transparent_26%),linear-gradient(135deg,#18181b_0%,#09090b_55%,#111827_100%)] p-8 md:p-10 flex flex-col justify-between">
+            <span className="w-fit text-[10px] font-black uppercase tracking-[0.3em] text-indigo-200 border border-indigo-300/20 bg-indigo-300/10 px-3 py-2 rounded-full">Travel & Tourism</span>
+            <div>
+              <p className="text-zinc-400 text-sm mb-3">Business website</p>
+              <p className="text-3xl md:text-4xl text-white font-bold tracking-tighter">Bima Putra<br />Wisata</p>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Project Info */}
@@ -51,33 +47,22 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         <h3 className="text-3xl font-bold mb-4 tracking-tighter text-white group-hover:text-zinc-300 transition-colors">{project.title}</h3>
         <p className="text-zinc-500 text-lg leading-relaxed mb-8 line-clamp-2">{project.shortDescription}</p>
         
-        <Link to={`/project/${project.id}`} className="block w-fit mt-4">
+        <div className="flex flex-wrap items-center gap-3 mt-4">
+        <Link to={`/project/${project.id}`} className="block w-fit">
           <ShimmerButton className="px-8 py-4 font-bold tracking-widest text-xs uppercase text-white inline-flex items-center gap-3">
             View Details <ArrowRight size={16} />
           </ShimmerButton>
         </Link>
+        {project.liveUrl && (
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Buka ${project.title}`} className="inline-flex items-center gap-2 px-5 py-4 text-xs font-bold tracking-widest uppercase text-zinc-300 hover:text-white transition-colors">
+            Visit Site <ExternalLink size={15} />
+          </a>
+        )}
+        </div>
       </div>
       </SpotlightCard>
     </motion.div>
   );
 };
-
-// Helper for the arrow icon inside the component since I can't import it at the top easily without re-running view_file
-const ArrowRight = ({ size, className }: { size: number, className?: string }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="3" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={className}
-  >
-    <path d="M5 12h14" />
-    <path d="m12 5 7 7-7 7" />
-  </svg>
-);
 
 export default ProjectCard;

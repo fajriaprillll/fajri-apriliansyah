@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Code, Mail, MapPin } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
@@ -6,6 +6,7 @@ import { profileData } from '../data/profile';
 import { SpotlightCard, DecryptedText, BlurText, MagneticElement, ShimmerButton } from '../components/PremiumEffects';
 
 const LandingPage = () => {
+  const shouldReduceMotion = useReducedMotion();
   const allSkills = [...profileData.skills.frontend, ...profileData.skills.tools, ...profileData.skills.learning];
 
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -27,11 +28,11 @@ const LandingPage = () => {
       className="overflow-hidden"
     >
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center section-container pt-40 md:pt-32">
+      <section className="relative min-h-[100dvh] flex items-center justify-center section-container pt-24">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <motion.div 
-            animate={{ opacity: [0.15, 0.25, 0.15], scale: [0.95, 1.05, 0.95] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            animate={shouldReduceMotion ? { opacity: 0.18, scale: 1 } : { opacity: [0.15, 0.25, 0.15], scale: [0.95, 1.05, 0.95] }}
+            transition={{ duration: 8, repeat: shouldReduceMotion ? 0 : Infinity, ease: "easeInOut" }}
             className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-[160px]" 
           />
         </div>
@@ -72,21 +73,15 @@ const LandingPage = () => {
               </motion.a>
             </div>
 
-            <div className="mt-32 grid grid-cols-3 gap-8 md:gap-24 border-t border-white/5 pt-12">
-              <div className="text-center">
-                <div className="text-2xl md:text-4xl font-bold text-white mb-1">Fullstack</div>
-                <div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Focus</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-4xl font-bold text-white mb-1">{profileData.stats.projects}</div>
-                <div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Projects</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-4xl font-bold text-white mb-1">S1</div>
-                <div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Informatika</div>
-              </div>
-            </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 pb-20" aria-label="Ringkasan profil">
+        <div className="grid grid-cols-3 gap-4 md:gap-8 border-y border-white/5 py-8 md:py-10">
+          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">Fullstack</div><div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Focus</div></div>
+          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">{profileData.stats.projects}</div><div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Projects</div></div>
+          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">S1</div><div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Informatika</div></div>
         </div>
       </section>
 
@@ -98,7 +93,7 @@ const LandingPage = () => {
             <p className="text-zinc-500 text-lg">A curated selection of my most impactful digital products.</p>
           </div>
           <div className="text-zinc-600 text-sm font-bold tracking-widest uppercase">
-            <DecryptedText text={`[ 001 — 00${projects.length} ]`} speed={100} />
+            <DecryptedText text={`[ 001 / 00${projects.length} ]`} speed={100} />
           </div>
         </div>
         <div className="grid md:grid-cols-2 gap-12">
@@ -116,20 +111,18 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Tech Stack - Infinite Marquee */}
+      {/* Tech Stack */}
       <section className="py-32 overflow-hidden border-y border-white/5 bg-transparent">
         <div className="mb-20 text-center">
           <h2 className="text-4xl font-bold tracking-tighter">CORE STACK</h2>
         </div>
         
-        <div className="flex flex-col gap-12">
-          {/* Row 1 - Left to Right */}
-          <div className="flex whitespace-nowrap overflow-hidden">
+        <div className="flex whitespace-nowrap overflow-hidden">
             <motion.div 
               className="flex gap-16 pr-16 items-center"
-              animate={{ x: ["0%", "-50%"] }}
+              animate={shouldReduceMotion ? { x: 0 } : { x: ["0%", "-50%"] }}
               transition={{ 
-                repeat: Infinity, 
+                repeat: shouldReduceMotion ? 0 : Infinity,
                 duration: 30, 
                 ease: "linear" 
               }}
@@ -140,26 +133,6 @@ const LandingPage = () => {
                 </div>
               ))}
             </motion.div>
-          </div>
-
-          {/* Row 2 - Right to Left */}
-          <div className="flex whitespace-nowrap overflow-hidden">
-            <motion.div 
-              className="flex gap-16 pr-16 items-center"
-              animate={{ x: ["-50%", "0%"] }}
-              transition={{ 
-                repeat: Infinity, 
-                duration: 35, 
-                ease: "linear" 
-              }}
-            >
-              {[...allSkills, ...allSkills].map((skill, i) => (
-                <div key={i} className="text-4xl md:text-7xl font-black text-zinc-800 hover:text-white transition-colors cursor-default tracking-tighter outline-text">
-                  {skill.toUpperCase()}
-                </div>
-              ))}
-            </motion.div>
-          </div>
         </div>
       </section>
 

@@ -86,11 +86,14 @@ const ProjectDetail = () => {
               transition={{ duration: 0.8 }}
               className="elegant-card overflow-hidden"
             >
-              <img 
-                src={project.image} 
-                alt={project.title} 
-                className="w-full h-auto object-cover opacity-80"
-              />
+              {project.image ? (
+                <img src={project.image} alt={`Tampilan proyek ${project.title}`} className="w-full h-auto object-cover opacity-80" />
+              ) : (
+                <div className="aspect-[16/10] bg-[radial-gradient(circle_at_75%_20%,rgba(129,140,248,0.32),transparent_26%),linear-gradient(135deg,#18181b_0%,#09090b_55%,#111827_100%)] p-10 flex flex-col justify-between">
+                  <span className="w-fit text-[10px] font-black uppercase tracking-[0.3em] text-indigo-200 border border-indigo-300/20 bg-indigo-300/10 px-3 py-2 rounded-full">Travel & Tourism</span>
+                  <p className="text-4xl md:text-5xl text-white font-bold tracking-tighter">Bima Putra<br />Wisata</p>
+                </div>
+              )}
               <div className="p-12 bg-zinc-950/50">
                 <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">
                   <span>Project Archetype</span>
