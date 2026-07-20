@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CheckCircle2, LoaderCircle, Mail, Star } from 'lucide-react';
+import { CheckCircle2, LoaderCircle, Star } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 type Invite = { project_title: string; expires_at: string; is_valid: boolean };
@@ -10,49 +10,24 @@ const ReviewPage = () => {
   const { token = '' } = useParams();
   const [invite, setInvite] = useState<Invite | null>(null);
   const [loading, setLoading] = useState(true);
-  const [email, setEmail] = useState('');
-  const [emailSent, setEmailSent] = useState(false);
-  const [verified, setVerified] = useState(false);
   const [rating, setRating] = useState(5);
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
   const [company, setCompany] = useState('');
   const [testimonial, setTestimonial] = useState('');
   const [consent, setConsent] = useState(true);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'submitting' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     const loadInvite = async () => {
       if (!supabase || !token) return setLoading(false);
-      const [{ data: inviteData }, { data: sessionData }] = await Promise.all([
-        supabase.rpc('get_review_invite', { p_token: token }),
-        supabase.auth.getSession(),
-      ]);
+      const { data: inviteData } = await supabase.rpc('get_review_invite', { p_token: token });
       setInvite((inviteData?.[0] as Invite | undefined) ?? null);
-      setVerified(Boolean(sessionData.session));
       setLoading(false);
     };
     void loadInvite();
   }, [token]);
-
-  const sendMagicLink = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!supabase) return;
-    setStatus('sending');
-    setMessage('');
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: window.location.href },
-    });
-    if (error) {
-      setStatus('error');
-      setMessage('Email tidak dapat dikirim. Silakan coba lagi.');
-      return;
-    }
-    setEmailSent(true);
-    setStatus('idle');
-  };
 
   const submitReview = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -70,7 +45,7 @@ const ReviewPage = () => {
     });
     if (error) {
       setStatus('error');
-      setMessage('Review belum dapat dikirim. Pastikan kamu membuka link dari email undangan yang benar.');
+      setMessage('Review belum dapat dikirim. Coba muat ulang halaman atau hubungi Fajri jika masalah berlanjut.');
       return;
     }
     setStatus('success');
@@ -87,24 +62,14 @@ const ReviewPage = () => {
       <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-5">Bagikan pengalamanmu.</h1>
       <p className="text-zinc-400 leading-relaxed mb-9">Review ini untuk proyek <span className="text-white font-semibold">{invite.project_title}</span>. Link ini hanya berlaku untuk satu pengiriman.</p>
 
-      {!verified ? (
-        <form onSubmit={sendMagicLink} className="space-y-5">
-          <label className="block text-sm font-semibold text-zinc-300" htmlFor="review-email">Email yang menerima undangan</label>
-          <input id="review-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="review-input" placeholder="nama@perusahaan.com" />
-          <button type="submit" disabled={status === 'sending'} className="btn-elegant w-full inline-flex items-center justify-center gap-2 disabled:opacity-60"><Mail size={17} /> {status === 'sending' ? 'Mengirim...' : 'Kirim link verifikasi'}</button>
-          {emailSent && <p className="text-sm text-emerald-300">Cek inbox email-mu, lalu buka link verifikasi untuk melanjutkan.</p>}
-          {status === 'error' && <p className="text-sm text-rose-300">{message}</p>}
-        </form>
-      ) : (
-        <form onSubmit={submitReview} className="space-y-6">
+      <form onSubmit={submitReview} className="space-y-6">
           <fieldset><legend className="text-sm font-semibold text-zinc-300 mb-3">Penilaian keseluruhan</legend><div className="flex gap-2">{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => setRating(value)} className="p-2 text-indigo-200 hover:text-white" aria-label={`${value} bintang`}><Star size={26} fill={value <= rating ? 'currentColor' : 'none'} className={value <= rating ? '' : 'text-zinc-700'} /></button>)}</div></fieldset>
           <div className="grid md:grid-cols-2 gap-5"><Field label="Nama" value={name} setValue={setName} required /><Field label="Jabatan" value={role} setValue={setRole} /><Field label="Perusahaan" value={company} setValue={setCompany} /></div>
           <div><label className="review-label" htmlFor="testimonial">Testimoni</label><textarea id="testimonial" required rows={5} minLength={20} maxLength={800} value={testimonial} onChange={(event) => setTestimonial(event.target.value)} className="review-input resize-y" placeholder="Ceritakan pengalaman bekerja sama dalam proyek ini." /></div>
           <label className="flex items-start gap-3 text-sm text-zinc-400 cursor-pointer"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-indigo-400" />Saya mengizinkan testimoni ini ditampilkan di portofolio setelah disetujui.</label>
           {status === 'error' && <p className="text-sm text-rose-300">{message}</p>}
           <button type="submit" disabled={status === 'submitting'} className="btn-elegant w-full disabled:opacity-60">{status === 'submitting' ? 'Mengirim review...' : 'Kirim review'}</button>
-        </form>
-      )}
+      </form>
     </ReviewShell>
   );
 };

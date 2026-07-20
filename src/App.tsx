@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
 import ProjectDetail from './pages/ProjectDetail';
 import ReviewPage from './pages/ReviewPage';
+import AdminReviewsPage from './pages/AdminReviewsPage';
 import Footer, { SocialSidebar } from './components/Footer';
 import { SpaceBackground } from './components/PremiumEffects';
 import CustomCursor from './components/CustomCursor';
@@ -19,6 +20,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/review/:token" element={<ReviewPage />} />
+        <Route path="/admin/reviews" element={<AdminReviewsPage />} />
       </Routes>
     </AnimatePresence>
   );
@@ -46,13 +48,13 @@ function AppContent() {
           style={{ scaleX }}
         />
 
-        {!location.pathname.startsWith('/review/') && <Navbar />}
+        {!location.pathname.startsWith('/review/') && !location.pathname.startsWith('/admin/') && <Navbar />}
         
         <main className="relative z-10">
           <AnimatedRoutes />
         </main>
 
-        {!location.pathname.startsWith('/review/') && <><Footer /><BackToTop /><SocialSidebar /></>}
+        {!location.pathname.startsWith('/review/') && !location.pathname.startsWith('/admin/') && <><Footer /><BackToTop /><SocialSidebar /></>}
       </div>
     </>
   );
