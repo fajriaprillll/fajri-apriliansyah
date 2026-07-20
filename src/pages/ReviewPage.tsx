@@ -64,7 +64,7 @@ const ReviewPage = () => {
 
       <form onSubmit={submitReview} className="space-y-6">
           <fieldset><legend className="text-sm font-semibold text-zinc-300 mb-3">Penilaian keseluruhan</legend><div className="flex gap-2">{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => setRating(value)} className="p-2 text-indigo-200 hover:text-white" aria-label={`${value} bintang`}><Star size={26} fill={value <= rating ? 'currentColor' : 'none'} className={value <= rating ? '' : 'text-zinc-700'} /></button>)}</div></fieldset>
-          <div className="grid md:grid-cols-2 gap-5"><Field label="Nama" value={name} setValue={setName} required /><Field label="Jabatan" value={role} setValue={setRole} /><Field label="Perusahaan" value={company} setValue={setCompany} /></div>
+          <div className="grid md:grid-cols-2 gap-5"><Field label="Nama" value={name} setValue={setName} required /><Field label="Jabatan" value={role} setValue={setRole} optional /><Field label="Perusahaan" value={company} setValue={setCompany} optional /></div>
           <div><label className="review-label" htmlFor="testimonial">Testimoni</label><textarea id="testimonial" required rows={5} minLength={20} maxLength={800} value={testimonial} onChange={(event) => setTestimonial(event.target.value)} className="review-input resize-y" placeholder="Ceritakan pengalaman bekerja sama dalam proyek ini." /></div>
           <label className="flex items-start gap-3 text-sm text-zinc-400 cursor-pointer"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-indigo-400" />Saya mengizinkan testimoni ini ditampilkan di portofolio setelah disetujui.</label>
           {status === 'error' && <p className="text-sm text-rose-300">{message}</p>}
@@ -74,7 +74,7 @@ const ReviewPage = () => {
   );
 };
 
-const Field = ({ label, value, setValue, required = false }: { label: string; value: string; setValue: (value: string) => void; required?: boolean }) => <div><label className="review-label">{label}</label><input required={required} value={value} onChange={(event) => setValue(event.target.value)} className="review-input" /></div>;
+const Field = ({ label, value, setValue, required = false, optional = false }: { label: string; value: string; setValue: (value: string) => void; required?: boolean; optional?: boolean }) => <div><label className="review-label">{label}{optional && <span className="ml-2 text-xs font-normal text-zinc-500">(opsional)</span>}</label><input required={required} value={value} onChange={(event) => setValue(event.target.value)} className="review-input" /></div>;
 const Notice = ({ title, text, success = false }: { title: string; text: string; success?: boolean }) => <div><CheckCircle2 className={success ? 'text-emerald-300 mb-5' : 'text-zinc-500 mb-5'} size={32} /><h1 className="text-3xl font-bold text-white mb-3">{title}</h1><p className="text-zinc-400 leading-relaxed mb-8">{text}</p><Link to="/" className="btn-elegant inline-block">Kembali ke portofolio</Link></div>;
 const ReviewShell = ({ children }: { children: React.ReactNode }) => <main className="relative z-10 min-h-[100dvh] px-6 py-24 flex items-center justify-center"><section className="w-full max-w-2xl elegant-card p-7 md:p-12">{children}</section></main>;
 
