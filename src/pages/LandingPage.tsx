@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
 import { profileData } from '../data/profile';
 import { SpotlightCard, DecryptedText, BlurText, MagneticElement, ShimmerButton } from '../components/PremiumEffects';
+import Testimonials from '../components/Testimonials';
 
 const LandingPage = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -110,6 +111,8 @@ const LandingPage = () => {
           ))}
         </div>
       </section>
+
+      <Testimonials />
 
       {/* Tech Stack */}
       <section className="py-32 overflow-hidden border-y border-white/5 bg-transparent">

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
 import ProjectDetail from './pages/ProjectDetail';
+import ReviewPage from './pages/ReviewPage';
 import Footer, { SocialSidebar } from './components/Footer';
 import { SpaceBackground } from './components/PremiumEffects';
 import CustomCursor from './components/CustomCursor';
@@ -17,12 +18,14 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
+        <Route path="/review/:token" element={<ReviewPage />} />
       </Routes>
     </AnimatePresence>
   );
 }
 
-function App() {
+function AppContent() {
+  const location = useLocation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -31,7 +34,7 @@ function App() {
   });
 
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <div className="relative min-h-screen selection:bg-white/10">
         <SpaceBackground />
@@ -43,18 +46,20 @@ function App() {
           style={{ scaleX }}
         />
 
-        <Navbar />
+        {!location.pathname.startsWith('/review/') && <Navbar />}
         
         <main className="relative z-10">
           <AnimatedRoutes />
         </main>
 
-        <Footer />
-        <BackToTop />
-        <SocialSidebar />
+        {!location.pathname.startsWith('/review/') && <><Footer /><BackToTop /><SocialSidebar /></>}
       </div>
-    </Router>
+    </>
   );
+}
+
+function App() {
+  return <Router><AppContent /></Router>;
 }
 
 export default App;

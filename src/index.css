@@ -60,6 +60,14 @@
   .text-gradient {
     @apply bg-gradient-to-b from-white to-white/40 bg-clip-text text-transparent;
   }
+
+  .review-label {
+    @apply block text-sm font-semibold text-zinc-300 mb-2;
+  }
+
+  .review-input {
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-indigo-300/60 focus:bg-white/[0.05];
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
