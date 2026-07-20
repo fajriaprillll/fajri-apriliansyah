@@ -33,7 +33,7 @@ const Testimonials = () => {
     void loadReviews();
   }, []);
 
-  if (!isSupabaseConfigured || reviews.length === 0) return null;
+  if (!isSupabaseConfigured) return null;
 
   return (
     <section id="reviews" className="section-container pt-0" aria-labelledby="reviews-heading">
@@ -41,6 +41,11 @@ const Testimonials = () => {
         <h2 id="reviews-heading" className="text-4xl md:text-6xl font-bold tracking-tighter mb-5">CLIENT REVIEWS</h2>
         <p className="text-zinc-500 text-base md:text-lg">Testimoni dari client yang telah menyetujui publikasi ulasannya.</p>
       </div>
+      {reviews.length === 0 ? (
+        <div className="border-t border-white/10 pt-8 max-w-xl">
+          <p className="text-zinc-500 leading-relaxed">Testimoni yang telah disetujui akan tampil di sini setelah proyek selesai.</p>
+        </div>
+      ) : (
       <div className="grid md:grid-cols-2 gap-6">
         {reviews.map((review, index) => (
           <motion.article
@@ -68,6 +73,7 @@ const Testimonials = () => {
           </motion.article>
         ))}
       </div>
+      )}
     </section>
   );
 };

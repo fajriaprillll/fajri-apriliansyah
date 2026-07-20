@@ -1,0 +1,2 @@
+[functions.create-review-invite]
+verify_jwt = false
