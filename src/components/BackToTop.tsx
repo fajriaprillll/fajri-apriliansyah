@@ -35,7 +35,7 @@ const BackToTop = () => {
           whileHover={{ scale: 1.1, y: -2 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 flex items-center justify-center rounded-2xl bg-zinc-900/80 backdrop-blur-xl border border-white/10 text-white shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-indigo-500/40 hover:shadow-[0_8px_32px_rgba(99,102,241,0.2)] transition-all duration-300 group"
+          className="fixed bottom-8 right-8 z-50 w-12 h-12 flex items-center justify-center rounded-2xl bg-zinc-900 border border-white/10 text-white shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-indigo-500/40 hover:shadow-[0_8px_32px_rgba(99,102,241,0.2)] transition-colors duration-300 group"
           aria-label="Back to top"
         >
           <ArrowUp size={18} className="group-hover:text-indigo-400 transition-colors" />

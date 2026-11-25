@@ -6,6 +6,7 @@ export const projects: Project[] = [
     title: 'Bima Putra Wisata',
     shortDescription: 'Website bisnis untuk Bima Putra Wisata yang menghadirkan informasi layanan perjalanan dalam satu pengalaman web yang mudah diakses.',
     fullDescription: 'Website Bima Putra Wisata merupakan proyek website bisnis di bidang perjalanan dan pariwisata. Proyek ini menempatkan informasi layanan serta identitas bisnis dalam kanal digital yang dapat diakses calon pelanggan.\n\nCatatan: Detail stack dan fitur internal tidak dicantumkan agar portofolio tetap akurat terhadap informasi yang dapat diverifikasi secara publik.',
+    image: '/projects/bima-putra-wisata.png',
     techStack: ['Business Website', 'Travel & Tourism'],
     liveUrl: 'https://bimaputrawisata.com/',
     features: [

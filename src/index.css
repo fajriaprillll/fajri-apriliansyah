@@ -42,7 +42,7 @@
 
 @layer components {
   .elegant-card {
-    @apply bg-surface/50 backdrop-blur-xl border border-white/[0.05] rounded-3xl transition-all duration-500 hover:border-indigo-500/20 hover:bg-surface/80 hover:shadow-[0_0_50px_-12px_rgba(99,102,241,0.15)];
+    @apply bg-surface/90 border border-white/[0.05] rounded-3xl transition-all duration-500 hover:border-indigo-500/20 hover:bg-surface/80 hover:shadow-[0_0_50px_-12px_rgba(99,102,241,0.15)];
   }
 
   .btn-elegant {

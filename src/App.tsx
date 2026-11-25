@@ -7,7 +7,6 @@ import ReviewPage from './pages/ReviewPage';
 import AdminReviewsPage from './pages/AdminReviewsPage';
 import Footer, { SocialSidebar } from './components/Footer';
 import { SpaceBackground } from './components/PremiumEffects';
-import CustomCursor from './components/CustomCursor';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 
@@ -40,7 +39,6 @@ function AppContent() {
       <ScrollToTop />
       <div className="relative min-h-screen selection:bg-white/10">
         <SpaceBackground />
-        <CustomCursor />
         
         {/* Global Progress Bar */}
         <motion.div

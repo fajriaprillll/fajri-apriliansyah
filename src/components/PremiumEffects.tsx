@@ -209,170 +209,12 @@ export const MagneticElement = ({ children, className = '' }: { children: React.
 };
 
 // 6. Realistic Outer Space Background (Canvas + Nebula)
-export const SpaceBackground = () => {
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
-
-  React.useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let stars: any[] = [];
-    let meteors: any[] = [];
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initStars();
-    };
-
-    const initStars = () => {
-      stars = [];
-      const numStars = Math.floor((canvas.width * canvas.height) / 2500);
-      for (let i = 0; i < numStars; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * 1.2,
-          alpha: Math.random(),
-          twinkleSpeed: Math.random() * 0.02 + 0.005,
-          twinkleDir: Math.random() > 0.5 ? 1 : -1,
-        });
-      }
-    };
-
-    const createMeteor = () => {
-      meteors.push({
-        x: Math.random() * canvas.width * 1.5,
-        y: -100,
-        length: Math.random() * 150 + 50,
-        speed: Math.random() * 10 + 15,
-        thickness: Math.random() * 1.5 + 0.5,
-        opacity: 1,
-        active: true,
-      });
-    };
-
-    let meteorTimeout: number;
-    const scheduleNextMeteor = () => {
-      createMeteor();
-      // Schedule the next meteor to appear anywhere between 0.3 to 1.5 seconds later
-      const nextDelay = Math.random() * 1200 + 300;
-      meteorTimeout = window.setTimeout(scheduleNextMeteor, nextDelay);
-    };
-    // Start the meteor cycle
-    scheduleNextMeteor();
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Draw Stars
-      stars.forEach(star => {
-        star.alpha += star.twinkleSpeed * star.twinkleDir;
-        if (star.alpha <= 0.1) {
-          star.alpha = 0.1;
-          star.twinkleDir = 1;
-        } else if (star.alpha >= 1) {
-          star.alpha = 1;
-          star.twinkleDir = -1;
-        }
-
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-        ctx.fill();
-      });
-
-      // Draw Meteors
-      meteors.forEach(meteor => {
-        if (!meteor.active) return;
-        
-        meteor.x -= meteor.speed;
-        meteor.y += meteor.speed;
-
-        const tailX = meteor.x + meteor.length;
-        const tailY = meteor.y - meteor.length;
-
-        const gradient = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
-        gradient.addColorStop(0, `rgba(255, 255, 255, ${meteor.opacity})`);
-        gradient.addColorStop(0.1, `rgba(99, 102, 241, ${meteor.opacity * 0.8})`); // #6366F1
-        gradient.addColorStop(1, `rgba(0, 0, 0, 0)`);
-
-        ctx.beginPath();
-        ctx.moveTo(meteor.x, meteor.y);
-        ctx.lineTo(tailX, tailY);
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = meteor.thickness;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        // Glowing head
-        ctx.beginPath();
-        ctx.arc(meteor.x, meteor.y, meteor.thickness * 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${meteor.opacity})`;
-        ctx.fill();
-
-        if (meteor.x < -100 || meteor.y > canvas.height + 100) {
-          meteor.active = false;
-        }
-      });
-
-      meteors = meteors.filter(m => m.active);
-      animationFrameId = requestAnimationFrame(draw);
-    };
-
-    window.addEventListener('resize', resize);
-    resize();
-    draw();
-
-    return () => {
-      window.removeEventListener('resize', resize);
-      cancelAnimationFrame(animationFrameId);
-      clearTimeout(meteorTimeout);
-    };
-  }, []);
-
-  return (
-    <div className="fixed inset-0 pointer-events-none -z-50 overflow-hidden bg-[#000000]">
-      {/* Deep Space Nebula Blobs */}
-      <div className="absolute inset-0 opacity-30">
-        <motion.div 
-          animate={{ 
-            transform: ["translate(0%, 0%) scale(1)", "translate(10%, 15%) scale(1.1)", "translate(-5%, -5%) scale(0.9)", "translate(0%, 0%) scale(1)"]
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-5%] left-[-15%] w-[40vw] md:w-[50vw] h-[40vw] md:h-[50vw] rounded-full bg-[#111827]/30 blur-[100px] md:blur-[150px] will-change-transform"
-        />
-        <motion.div 
-          animate={{ 
-            transform: ["translate(0%, 0%) scale(1)", "translate(-15%, 5%) scale(0.9)", "translate(10%, -10%) scale(1.1)", "translate(0%, 0%) scale(1)"]
-          }}
-          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[30%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-[#2C2C54] blur-[150px] will-change-transform"
-        />
-        <motion.div 
-          animate={{ 
-            transform: ["translate(0%, 0%) scale(1)", "translate(10%, -15%) scale(1.05)", "translate(-15%, 10%) scale(0.95)", "translate(0%, 0%) scale(1)"]
-          }}
-          transition={{ duration: 35, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-[#0A0A0A] blur-[150px] will-change-transform"
-        />
-      </div>
-      
-      {/* Canvas Starfield & Meteors */}
-      <canvas ref={canvasRef} className="absolute inset-0 z-10" />
-      
-      {/* Noise Texture */}
-      <div 
-        className="absolute inset-0 opacity-[0.05] z-20 mix-blend-overlay pointer-events-none"
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
-      />
-    </div>
-  );
-};
+export const SpaceBackground = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-x-0 top-0 -z-50 h-[48rem] bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.14),transparent_65%)]"
+  />
+);
 
 // 8. Premium Shimmer Button
 export const ShimmerButton = ({ children, className = '', onClick, type = "button" }: any) => {
@@ -384,14 +226,6 @@ export const ShimmerButton = ({ children, className = '', onClick, type = "butto
       type={type as any}
       className={`group relative overflow-hidden bg-white/5 border border-white/10 rounded-2xl hover:border-indigo-500/50 hover:bg-white/10 transition-all duration-300 ${className}`}
     >
-      {/* Sweeping Light Reflection */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden rounded-2xl">
-         <motion.div 
-           animate={{ x: ["-300%", "300%"] }}
-           transition={{ repeat: Infinity, duration: 3, ease: "easeInOut", repeatDelay: 1 }}
-           className="w-1/2 h-[200%] bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg]"
-         />
-      </div>
       <div className="relative z-10 flex items-center justify-center h-full w-full">
          {children}
       </div>

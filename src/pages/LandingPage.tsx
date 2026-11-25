@@ -8,6 +8,12 @@ import Testimonials from '../components/Testimonials';
 
 const LandingPage = () => {
   const shouldReduceMotion = useReducedMotion();
+  const headingReveal = {
+    initial: shouldReduceMotion ? false as const : { opacity: 0 },
+    whileInView: { opacity: 1 },
+    viewport: { once: true },
+    transition: { duration: 0.25 },
+  };
   const allSkills = [...profileData.skills.frontend, ...profileData.skills.tools, ...profileData.skills.learning];
 
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -29,28 +35,22 @@ const LandingPage = () => {
       className="overflow-hidden"
     >
       {/* Hero Section */}
-      <section className="relative min-h-[100dvh] flex items-center justify-center section-container pt-24">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <motion.div 
-            animate={shouldReduceMotion ? { opacity: 0.18, scale: 1 } : { opacity: [0.15, 0.25, 0.15], scale: [0.95, 1.05, 0.95] }}
-            transition={{ duration: 8, repeat: shouldReduceMotion ? 0 : Infinity, ease: "easeInOut" }}
-            className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-[160px]" 
-          />
-        </div>
-
+      <section className="relative min-h-[70svh] lg:min-h-[85svh] flex items-center justify-center section-container pt-28 pb-12">
         <div className="relative z-10 text-center max-w-5xl">
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <span className="px-4 py-2 rounded-full border border-white/5 bg-white/5 text-xs tracking-widest font-bold uppercase mb-8 inline-block text-zinc-500">
+            <span className="px-4 py-2 rounded-full border border-white/5 bg-white/5 text-xs tracking-widest font-bold uppercase mb-8 inline-block text-zinc-400">
               <DecryptedText text={profileData.role} />
             </span>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-10 leading-[1] tracking-tighter text-white">
-              <BlurText className="pb-2 justify-center" text={profileData.name.toUpperCase()} delay={100} animateBy="words" direction="bottom" />
+            <h1 className="text-[clamp(2.5rem,9vw,3.75rem)] sm:text-6xl md:text-7xl lg:text-8xl font-black mb-10 leading-[1] tracking-tighter text-white">
+              {shouldReduceMotion ? profileData.name.toUpperCase() : (
+                <BlurText className="pb-2 justify-center" text={profileData.name.toUpperCase()} delay={65} animateBy="words" direction="bottom" stepDuration={0.22} />
+              )}
             </h1>
-            <p className="text-base sm:text-lg md:text-2xl text-zinc-500 mb-10 max-w-3xl mx-auto leading-relaxed font-medium">
+            <p className="text-base sm:text-lg md:text-2xl text-zinc-400 mb-10 max-w-3xl mx-auto leading-relaxed font-medium">
               {profileData.tagline}
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
@@ -78,26 +78,38 @@ const LandingPage = () => {
         </div>
       </section>
 
+      <section className="max-w-6xl mx-auto px-6 pb-12" aria-labelledby="featured-erp">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-zinc-300">Pekerjaan saat ini · Aplikasi internal</p>
+          <motion.h2 {...headingReveal} id="featured-erp" className="mb-3 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            ERP Hyundai Adisucipto
+          </motion.h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-zinc-300 md:text-base">
+            Saya ikut mengembangkan modul inventaris dan merancang dashboard KPI untuk membantu tim Hyundai Adisucipto memantau operasional harian.
+          </p>
+        </div>
+      </section>
+
       <section className="max-w-6xl mx-auto px-6 pb-20" aria-label="Ringkasan profil">
         <div className="grid grid-cols-3 gap-4 md:gap-8 border-y border-white/5 py-8 md:py-10">
-          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">Fullstack</div><div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Focus</div></div>
-          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">{profileData.stats.projects}</div><div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Projects</div></div>
-          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">S1</div><div className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Informatika</div></div>
+          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">Fullstack</div><div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Focus</div></div>
+          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">{profileData.stats.projects}</div><div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Projects</div></div>
+          <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">S1</div><div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Informatika</div></div>
         </div>
       </section>
 
       {/* Featured Projects */}
       <section id="projects" className="section-container">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-20 gap-5">
           <div className="max-w-2xl">
-            <h2 className="text-5xl md:text-7xl font-bold mb-6 tracking-tighter"><BlurText text="SELECTED WORK" animateBy="words" delay={100} direction="bottom" /></h2>
-            <p className="text-zinc-500 text-lg">A curated selection of my most impactful digital products.</p>
+            <motion.h2 {...headingReveal} className="text-5xl md:text-7xl font-bold mb-6 tracking-tighter">SELECTED WORK</motion.h2>
+            <p className="text-zinc-400 text-lg">A curated selection of my most impactful digital products.</p>
           </div>
-          <div className="text-zinc-600 text-sm font-bold tracking-widest uppercase">
+          <div className="text-zinc-400 text-sm font-bold tracking-widest uppercase">
             <DecryptedText text={`[ 001 / 00${projects.length} ]`} speed={100} />
           </div>
         </div>
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-12">
           {projects.map((project, i) => (
             <motion.div
               key={project.id}
@@ -115,27 +127,16 @@ const LandingPage = () => {
       <Testimonials />
 
       {/* Tech Stack */}
-      <section className="py-32 overflow-hidden border-y border-white/5 bg-transparent">
-        <div className="mb-20 text-center">
-          <h2 className="text-4xl font-bold tracking-tighter">CORE STACK</h2>
-        </div>
-        
-        <div className="flex whitespace-nowrap overflow-hidden">
-            <motion.div 
-              className="flex gap-16 pr-16 items-center"
-              animate={shouldReduceMotion ? { x: 0 } : { x: ["0%", "-50%"] }}
-              transition={{ 
-                repeat: shouldReduceMotion ? 0 : Infinity,
-                duration: 30, 
-                ease: "linear" 
-              }}
-            >
-              {[...allSkills, ...allSkills].map((skill, i) => (
-                <div key={i} className="text-4xl md:text-7xl font-black text-zinc-800 hover:text-white transition-colors cursor-default tracking-tighter">
-                  {skill.toUpperCase()}
-                </div>
-              ))}
-            </motion.div>
+      <section className="border-y border-white/5">
+        <div className="section-container">
+          <h2 className="mb-6 text-3xl font-bold tracking-tighter md:text-4xl">CORE STACK</h2>
+          <ul className="flex flex-wrap gap-2 md:gap-3">
+            {allSkills.map((skill) => (
+              <li key={skill} className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-zinc-300">
+                {skill}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -144,7 +145,7 @@ const LandingPage = () => {
         <div className="section-container">
           <div className="grid lg:grid-cols-12 gap-8">
             {/* THE STORY card */}
-            <SpotlightCard className="lg:col-span-7 elegant-card p-12 flex flex-col justify-between group">
+            <SpotlightCard className="lg:col-span-7 elegant-card p-6 md:p-12 flex flex-col justify-between group">
               <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 blur-[100px] -translate-y-1/2 translate-x-1/2 group-hover:bg-indigo-500/10 transition-colors" />
               <div className="relative z-10">
                 <h2 className="text-4xl font-bold mb-8 tracking-tighter">BEHIND THE CODE</h2>
@@ -161,14 +162,14 @@ const LandingPage = () => {
                   <motion.p 
                     variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} 
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="text-justify indent-8 md:indent-12"
+                    className=""
                   >
                     {profileData.about.description}
                   </motion.p>
                   <motion.p 
                     variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} 
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="text-justify indent-8 md:indent-12"
+                    className=""
                   >
                     {profileData.about.subDescription}
                   </motion.p>
@@ -180,7 +181,7 @@ const LandingPage = () => {
                      key={s} 
                      whileHover={{ scale: 1.1, rotate: i % 2 === 0 ? 2 : -2, backgroundColor: "rgba(99,102,241,0.15)", color: "#ffffff" }}
                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                     className="px-4 py-2 bg-white/5 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/5 text-zinc-500 cursor-default transition-colors"
+                     className="px-4 py-2 bg-white/5 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/5 text-zinc-400 cursor-default transition-colors"
                    >
                      {s}
                    </motion.div>
@@ -214,7 +215,7 @@ const LandingPage = () => {
                      <div className="text-zinc-700 font-bold text-xs uppercase tracking-widest group-hover:text-white transition-colors">01</div>
                   </div>
                   <h3 className="text-2xl font-bold mb-3">Problem Solver</h3>
-                  <p className="text-zinc-500 text-sm">Berfokus pada pemecahan masalah kompleks melalui arsitektur sistem yang efisien dan andal.</p>
+                  <p className="text-zinc-400 text-sm">Berfokus pada pemecahan masalah kompleks melalui arsitektur sistem yang efisien dan andal.</p>
                 </div>
                 <div className="mt-8 pt-8 border-t border-white/5 flex items-center justify-between">
                    <span className="text-xs font-bold text-zinc-700 uppercase tracking-widest">Efficiency</span>
@@ -236,7 +237,7 @@ const LandingPage = () => {
       <section id="experience" className="bg-transparent border-t border-white/5">
         <div className="section-container">
           <div className="max-w-3xl">
-            <h2 className="text-5xl md:text-7xl font-bold mb-20 tracking-tighter"><BlurText text="EXPERIENCE" animateBy="letters" delay={100} direction="bottom" /></h2>
+            <motion.h2 {...headingReveal} className="text-5xl md:text-7xl font-bold mb-20 tracking-tighter">EXPERIENCE</motion.h2>
             <div className="space-y-16">
               {profileData.experience.map((exp, i) => (
                 <motion.div 
@@ -248,9 +249,9 @@ const LandingPage = () => {
                   className="group relative pl-12 border-l border-zinc-800 hover:border-indigo-500/50 transition-colors duration-500"
                 >
                   <div className="absolute top-0 left-[-6px] w-3 h-3 bg-zinc-800 rounded-full group-hover:bg-indigo-400 group-hover:shadow-[0_0_10px_rgba(129,140,248,0.8)] transition-all duration-500" />
-                  <div className="text-zinc-600 font-bold text-xs mb-2 tracking-widest uppercase">{exp.period}</div>
-                  <h3 className="text-3xl md:text-4xl font-bold mb-4 tracking-tighter">{exp.role} — <span className="text-zinc-600">{exp.company}</span></h3>
-                  <p className="text-zinc-500 text-sm md:text-lg leading-relaxed whitespace-pre-line text-justify">{exp.description}</p>
+                  <div className="text-zinc-400 font-bold text-xs mb-2 tracking-widest uppercase">{exp.period}</div>
+                  <h3 className="text-3xl md:text-4xl font-bold mb-4 tracking-tighter">{exp.role} — <span className="text-zinc-400">{exp.company}</span></h3>
+                  <p className="text-zinc-400 text-sm md:text-lg leading-relaxed whitespace-pre-line text-justify">{exp.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -265,10 +266,10 @@ const LandingPage = () => {
           
           <div className="relative z-10 flex flex-col lg:flex-row gap-20">
             <div className="lg:w-1/2">
-              <h2 className="text-5xl md:text-8xl font-black mb-10 tracking-tighter leading-[0.9]">
-                <BlurText text="LET'S" delay={100} direction="bottom" /><br /><BlurText text="CONNECT." delay={100} direction="bottom" />
-              </h2>
-              <p className="text-zinc-500 text-base md:text-xl mb-10 leading-relaxed max-w-md text-justify indent-8 md:indent-12">
+              <motion.h2 {...headingReveal} className="text-5xl md:text-8xl font-black mb-10 tracking-tighter leading-[0.9]">
+                LET'S<br />CONNECT.
+              </motion.h2>
+              <p className="text-zinc-400 text-base md:text-xl mb-10 leading-relaxed max-w-md ">
                 Saya selalu terbuka untuk ide-ide baru, peluang kerja, atau sekadar berdiskusi tentang teknologi.
               </p>
               
