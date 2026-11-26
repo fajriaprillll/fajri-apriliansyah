@@ -6,7 +6,6 @@ import ProjectDetail from './pages/ProjectDetail';
 import ReviewPage from './pages/ReviewPage';
 import AdminReviewsPage from './pages/AdminReviewsPage';
 import Footer, { SocialSidebar } from './components/Footer';
-import { SpaceBackground } from './components/PremiumEffects';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 
@@ -37,12 +36,11 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
-      <div className="relative min-h-screen selection:bg-white/10">
-        <SpaceBackground />
+      <div className="relative isolate min-h-screen selection:bg-white/10">
         
         {/* Global Progress Bar */}
         <motion.div
-          className="fixed top-0 left-0 right-0 h-1 bg-white z-[100] origin-left"
+          className="fixed top-0 left-0 right-0 z-[100] h-0.5 origin-left bg-accent-mint/70"
           style={{ scaleX }}
         />
 

@@ -89,8 +89,8 @@ const ProjectDetail = () => {
               {project.image ? (
                 <img src={project.image} alt={`Tampilan proyek ${project.title}`} className="w-full h-auto object-cover opacity-80" />
               ) : (
-                <div className="aspect-[16/10] bg-[radial-gradient(circle_at_75%_20%,rgba(129,140,248,0.32),transparent_26%),linear-gradient(135deg,#18181b_0%,#09090b_55%,#111827_100%)] p-10 flex flex-col justify-between">
-                  <span className="w-fit text-[10px] font-black uppercase tracking-[0.3em] text-indigo-200 border border-indigo-300/20 bg-indigo-300/10 px-3 py-2 rounded-full">Travel & Tourism</span>
+                <div className="flex aspect-[16/10] flex-col justify-between bg-[radial-gradient(circle_at_75%_20%,rgba(104,213,169,0.22),transparent_28%),linear-gradient(135deg,#18181b_0%,#09090b_55%,#13241b_100%)] p-10">
+                  <span className="w-fit rounded-full border border-accent-mint/30 bg-accent-mint/10 px-3 py-2 text-[10px] font-black tracking-[0.3em] text-accent-mint uppercase">Travel & Tourism</span>
                   <p className="text-4xl md:text-5xl text-white font-bold tracking-tighter">Bima Putra<br />Wisata</p>
                 </div>
               )}

@@ -7,6 +7,9 @@
   --color-secondary: #111111;
   --color-accent-indigo: #6366f1;
   --color-accent-purple: #a855f7;
+  --color-accent-mint: #b2f6d8;
+  --color-mint-line: #2b3e35;
+  --color-mint-surface: #101612;
   
   --font-sans: ui-sans-serif, system-ui, sans-serif;
   
@@ -25,7 +28,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-zinc-400 antialiased selection:bg-indigo-500/20;
+    @apply bg-background text-zinc-400 antialiased selection:bg-accent-mint/25;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
@@ -41,8 +44,139 @@
 }
 
 @layer components {
+  .portfolio-hero {
+    background: linear-gradient(180deg, #101612, #080b09 68%, #000);
+  }
+
+  .portfolio-hero-name {
+    width: min-content;
+    max-width: 100%;
+    font-size: clamp(1.9rem, 10vw, 5.75rem);
+    letter-spacing: -0.072em;
+    line-height: 0.94;
+  }
+
+  .hero-dither {
+    position: absolute;
+    inset: 2.5rem 0 0;
+    pointer-events: none;
+    opacity: 0.58;
+    mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 30%) 38%, black 82%);
+  }
+
+  .hero-dither canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-dither {
+      inset: 2rem 0 0;
+      opacity: 0.84;
+      mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 52%) 42%, black 76%);
+    }
+
+    .portfolio-hero-name {
+      font-size: clamp(3.75rem, 7vw, 5.75rem);
+    }
+  }
+
+  .contact-veil {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 23rem;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 90% 10%, #203c31, transparent 70%);
+    mask-image: linear-gradient(black 62%, transparent);
+  }
+
+  .contact-veil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(8 15 11 / 36%), transparent 85%);
+  }
+
+  @media (min-width: 64rem) {
+    .contact-veil {
+      inset: 0 30% 0 0;
+      height: auto;
+      mask-image: linear-gradient(90deg, black 55%, transparent);
+    }
+  }
+
+  .contact-form-label {
+    @apply text-sm font-semibold text-zinc-100;
+  }
+
+  .spotlight-card {
+    position: relative;
+    isolation: isolate;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(170px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgb(178 246 216 / 70%), transparent 92%);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease-out;
+    }
+
+    .spotlight-card:hover::after { opacity: 1; }
+  }
+
+  .stack-loop-track {
+    display: flex;
+    width: max-content;
+    animation: stack-loop calc(52s * var(--stack-loop-copies, 1)) linear infinite;
+  }
+
+  .stack-loop-track[data-direction="right"] { animation-direction: reverse; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-loop-viewport {
+      mask-image: linear-gradient(90deg, transparent, black clamp(12px, 3vw, 55px), black calc(100% - clamp(12px, 3vw, 55px)), transparent);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stack-loop-viewport:hover .stack-loop-track { animation-play-state: paused; }
+  }
+
+  .stack-loop-item { width: 7rem; }
+
+  @media (width >= 48rem) {
+    .stack-loop-item { width: 10.5rem; }
+  }
+
+  @keyframes stack-loop {
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-loop-track {
+      display: block;
+      width: auto;
+      animation: none;
+    }
+  }
+
+  .contact-form-field {
+    @apply min-h-12 w-full min-w-0 rounded-lg border border-[#3b5146] bg-[#0a100d] px-3 py-2.5 text-base leading-relaxed text-zinc-50 placeholder:text-[#a7b7ac] focus-visible:border-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint;
+  }
+
   .elegant-card {
-    @apply bg-surface/90 border border-white/[0.05] rounded-3xl transition-all duration-500 hover:border-indigo-500/20 hover:bg-surface/80 hover:shadow-[0_0_50px_-12px_rgba(99,102,241,0.15)];
+    @apply rounded-3xl border border-mint-line bg-surface transition-colors duration-300 hover:border-accent-mint/30;
   }
 
   .btn-elegant {

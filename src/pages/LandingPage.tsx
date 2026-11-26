@@ -1,20 +1,17 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Code, Mail, MapPin } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ChartNoAxesCombined, Mail, MapPin, Package } from 'lucide-react';
+import CoreStack from '../components/CoreStack';
+import DarkVeil from '../components/DarkVeil';
+import { socials } from '../components/Footer';
+import HeroDither from '../components/HeroDither';
 import ProjectCard from '../components/ProjectCard';
+import SpotlightCard from '../components/SpotlightCard';
 import { projects } from '../data/projects';
 import { profileData } from '../data/profile';
-import { SpotlightCard, DecryptedText, BlurText, MagneticElement, ShimmerButton } from '../components/PremiumEffects';
 import Testimonials from '../components/Testimonials';
 
 const LandingPage = () => {
   const shouldReduceMotion = useReducedMotion();
-  const headingReveal = {
-    initial: shouldReduceMotion ? false as const : { opacity: 0 },
-    whileInView: { opacity: 1 },
-    viewport: { once: true },
-    transition: { duration: 0.25 },
-  };
-  const allSkills = [...profileData.skills.frontend, ...profileData.skills.tools, ...profileData.skills.learning];
 
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,68 +26,57 @@ const LandingPage = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      exit={shouldReduceMotion ? undefined : { opacity: 0 }}
       className="overflow-hidden"
     >
-      {/* Hero Section */}
-      <section className="relative min-h-[70svh] lg:min-h-[85svh] flex items-center justify-center section-container pt-28 pb-12">
-        <div className="relative z-10 text-center max-w-5xl">
-          <motion.div
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <span className="px-4 py-2 rounded-full border border-white/5 bg-white/5 text-xs tracking-widest font-bold uppercase mb-8 inline-block text-zinc-400">
-              <DecryptedText text={profileData.role} />
-            </span>
-            <h1 className="text-[clamp(2.5rem,9vw,3.75rem)] sm:text-6xl md:text-7xl lg:text-8xl font-black mb-10 leading-[1] tracking-tighter text-white">
-              {shouldReduceMotion ? profileData.name.toUpperCase() : (
-                <BlurText className="pb-2 justify-center" text={profileData.name.toUpperCase()} delay={65} animateBy="words" direction="bottom" stepDuration={0.22} />
-              )}
-            </h1>
-            <p className="text-base sm:text-lg md:text-2xl text-zinc-400 mb-10 max-w-3xl mx-auto leading-relaxed font-medium">
-              {profileData.tagline}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <motion.a 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                href="#projects" 
-                className="btn-elegant flex items-center justify-center gap-2 group hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-              >
-                View Work <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.05)" }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                href="#contact" 
-                className="btn-elegant-outline"
-              >
-                Contact Me
-              </motion.a>
-            </div>
-
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-6 pb-12" aria-labelledby="featured-erp">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-zinc-300">Pekerjaan saat ini · Aplikasi internal</p>
-          <motion.h2 {...headingReveal} id="featured-erp" className="mb-3 text-2xl font-bold tracking-tight text-white md:text-3xl">
-            ERP Hyundai Adisucipto
-          </motion.h2>
-          <p className="max-w-3xl text-sm leading-relaxed text-zinc-300 md:text-base">
-            Saya ikut mengembangkan modul inventaris dan merancang dashboard KPI untuk membantu tim Hyundai Adisucipto memantau operasional harian.
+      <section className="portfolio-hero relative isolate" aria-labelledby="portfolio-name">
+        <HeroDither />
+        <div className="relative mx-auto max-w-6xl px-6 pt-32 pb-14 md:pt-40 md:pb-20">
+          <p className="mb-6 font-mono text-xs leading-relaxed font-semibold tracking-[0.13em] text-accent-mint uppercase md:mb-7">
+            Full-stack developer · Fokus backend
           </p>
+          <h1 id="portfolio-name" className="portfolio-hero-name mb-6 font-black text-zinc-50 uppercase md:mb-8">
+            {profileData.name}
+          </h1>
+          <p className="mb-7 max-w-[26rem] text-base leading-relaxed text-zinc-300 md:mb-8 md:text-lg">
+            Saya membangun backend, API, dan sistem yang membantu tim menjalankan operasional bisnis sehari-hari.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 md:gap-x-7">
+            <a href="#projects" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-accent-mint px-5 py-3 text-sm font-bold text-[#101612] transition-colors hover:bg-[#d2fbe8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint">
+              View Work <ArrowDownRight size={17} aria-hidden="true" />
+            </a>
+            <a href="#contact" className="inline-flex min-h-12 items-center rounded px-2 text-sm font-semibold text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint">
+              Contact Me
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-20" aria-label="Ringkasan profil">
+      <section id="projects" className="mx-auto max-w-6xl px-6 pb-10 md:pb-12" aria-labelledby="featured-erp">
+        <div className="grid gap-5 rounded-2xl border border-[#293b33] bg-[#101612] p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-center md:gap-10 lg:px-9 lg:py-8">
+          <div>
+            <p className="mb-2 font-mono text-xs font-semibold tracking-[0.13em] text-accent-mint uppercase">Pekerjaan saat ini</p>
+            <h2 id="featured-erp" className="mb-2 text-[clamp(1.375rem,4.8vw,2rem)] leading-tight tracking-tight text-zinc-50">ERP Hyundai Adisucipto</h2>
+            <p className="max-w-lg text-sm leading-relaxed text-zinc-300 md:text-base">
+              Sistem internal untuk memantau dan mengelola operasional harian Hyundai Adisucipto.
+            </p>
+          </div>
+          <ul aria-label="Kontribusi" className="grid gap-2.5 border-t border-[#293b33] pt-4 text-sm font-medium text-zinc-200 md:border-t-0 md:border-l md:pt-0 md:pl-7">
+            <li className="flex items-center gap-2.5">
+              <Package size={17} className="shrink-0 text-accent-mint" aria-hidden="true" />
+              Pengembangan modul inventaris
+            </li>
+            <li className="flex items-center gap-2.5">
+              <ChartNoAxesCombined size={17} className="shrink-0 text-accent-mint" aria-hidden="true" />
+              Perancangan dashboard KPI
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-10 md:pb-16" aria-label="Ringkasan profil">
         <div className="grid grid-cols-3 gap-4 md:gap-8 border-y border-white/5 py-8 md:py-10">
           <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">Fullstack</div><div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Focus</div></div>
           <div className="text-center"><div className="text-xl md:text-3xl font-bold text-white mb-1">{profileData.stats.projects}</div><div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Projects</div></div>
@@ -98,243 +84,128 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Featured Projects */}
-      <section id="projects" className="section-container">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-20 gap-5">
-          <div className="max-w-2xl">
-            <motion.h2 {...headingReveal} className="text-5xl md:text-7xl font-bold mb-6 tracking-tighter">SELECTED WORK</motion.h2>
-            <p className="text-zinc-400 text-lg">A curated selection of my most impactful digital products.</p>
+      <section id="selected-work" className="mb-10 border-y border-white/[0.07] bg-[#101113] md:mb-16" aria-labelledby="selected-work-heading">
+        <div className="mx-auto max-w-6xl px-6 py-9 md:py-14">
+          <div className="mb-6 max-w-2xl md:mb-8">
+            <h2 id="selected-work-heading" className="mb-2.5 text-[clamp(2.125rem,6vw,3.75rem)] leading-none font-black tracking-[-0.06em] text-zinc-50">Selected Work</h2>
+            <p className="text-base leading-relaxed text-zinc-300 md:text-lg">Proyek web untuk bisnis dan pembelajaran.</p>
           </div>
-          <div className="text-zinc-400 text-sm font-bold tracking-widest uppercase">
-            <DecryptedText text={`[ 001 / 00${projects.length} ]`} speed={100} />
+          <div className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {projects.map(project => <ProjectCard key={project.id} project={project} />)}
           </div>
-        </div>
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-12">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              viewport={{ once: false }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
         </div>
       </section>
 
       <Testimonials />
 
-      {/* Tech Stack */}
-      <section className="border-y border-white/5">
-        <div className="section-container">
-          <h2 className="mb-6 text-3xl font-bold tracking-tighter md:text-4xl">CORE STACK</h2>
-          <ul className="flex flex-wrap gap-2 md:gap-3">
-            {allSkills.map((skill) => (
-              <li key={skill} className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-zinc-300">
-                {skill}
+      <CoreStack />
+
+      <section id="about" className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-10 md:grid-cols-[minmax(0,1fr)_clamp(13.5rem,27vw,18rem)] md:gap-12 md:py-16 lg:gap-16" aria-labelledby="about-heading">
+        <div>
+          <h2 id="about-heading" className="mb-5 text-[clamp(2.125rem,6vw,3.75rem)] leading-none font-black tracking-[-0.06em]">Behind the Code</h2>
+          <div className="max-w-2xl space-y-4 text-base leading-relaxed text-zinc-300 md:text-lg">
+            <p>{profileData.about.description}</p>
+            <p>{profileData.about.subDescription}</p>
+          </div>
+        </div>
+        <div className="relative aspect-[3/4] w-[clamp(12rem,58vw,16rem)] max-w-full justify-self-center overflow-hidden rounded-2xl border border-mint-line bg-mint-surface md:w-full md:justify-self-end">
+          <img src={profileData.about.image} alt={profileData.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-top" />
+        </div>
+      </section>
+
+      <section id="experience" className="border-y border-white/[0.07] bg-[#101113]" aria-labelledby="experience-heading">
+        <div className="mx-auto max-w-6xl px-6 py-9 md:py-14">
+          <h2 id="experience-heading" className="mb-7 text-[clamp(2.125rem,6vw,3.75rem)] leading-none font-black tracking-[-0.06em] md:mb-9">Experience</h2>
+          <motion.ol initial={shouldReduceMotion ? false : { opacity: 0.8 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: shouldReduceMotion ? 0 : 0.35 }} className="ml-1 max-w-5xl border-l border-mint-line">
+            {profileData.experience.map(exp => (
+              <li key={exp.company} className="relative grid gap-2.5 pb-5 pl-5 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-5 md:pb-7 md:pl-7">
+                <span aria-hidden="true" className="absolute top-2 -left-[4.5px] size-2 rounded-full bg-accent-mint" />
+                <p className="pt-0.5 font-mono text-xs leading-relaxed font-semibold text-accent-mint md:text-[0.8125rem]">{exp.period}</p>
+                <article className="rounded-xl border border-white/10 bg-[#181b1a] p-4 md:p-5">
+                  <h3 className="text-xl leading-tight tracking-tight text-zinc-50 md:text-2xl">{exp.role}</h3>
+                  <p className="mt-1 text-sm leading-snug font-semibold text-[#c0d6cb] md:text-base">{exp.company}</p>
+                  <p className="mt-2.5 text-sm leading-normal text-zinc-200 md:text-base">{exp.summary}</p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-normal text-zinc-300 marker:text-accent-mint/70">
+                    {exp.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                </article>
               </li>
             ))}
-          </ul>
+          </motion.ol>
         </div>
       </section>
 
-      {/* About Section - Bento Style */}
-      <section id="about" className="border-t border-white/5">
-        <div className="section-container">
-          <div className="grid lg:grid-cols-12 gap-8">
-            {/* THE STORY card */}
-            <SpotlightCard className="lg:col-span-7 elegant-card p-6 md:p-12 flex flex-col justify-between group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 blur-[100px] -translate-y-1/2 translate-x-1/2 group-hover:bg-indigo-500/10 transition-colors" />
-              <div className="relative z-10">
-                <h2 className="text-4xl font-bold mb-8 tracking-tighter">BEHIND THE CODE</h2>
-                <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: false, margin: "-100px" }}
-                  variants={{
-                    visible: { transition: { staggerChildren: 0.2 } },
-                    hidden: {}
-                  }}
-                  className="space-y-6 text-zinc-400 text-sm md:text-lg leading-relaxed whitespace-pre-line"
-                >
-                  <motion.p 
-                    variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} 
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className=""
-                  >
-                    {profileData.about.description}
-                  </motion.p>
-                  <motion.p 
-                    variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} 
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className=""
-                  >
-                    {profileData.about.subDescription}
-                  </motion.p>
-                </motion.div>
-              </div>
-              <div className="mt-12 flex gap-4 flex-wrap relative z-10">
-                 {profileData.skills.frontend.map((s, i) => (
-                   <motion.div 
-                     key={s} 
-                     whileHover={{ scale: 1.1, rotate: i % 2 === 0 ? 2 : -2, backgroundColor: "rgba(99,102,241,0.15)", color: "#ffffff" }}
-                     transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                     className="px-4 py-2 bg-white/5 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/5 text-zinc-400 cursor-default transition-colors"
-                   >
-                     {s}
-                   </motion.div>
-                 ))}
-              </div>
-            </SpotlightCard>
-
-            {/* Right column */}
-            <div className="lg:col-span-5 space-y-8">
-              {/* Profile Photo */}
-              <div className="elegant-card overflow-hidden relative group" style={{ aspectRatio: '3/4' }}>
-                <img
-                  src={profileData.about.image}
-                  alt={profileData.name}
-                  className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8">
-                  <div className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-1">Fullstack Developer</div>
-                  <div className="text-2xl font-bold tracking-tighter text-white">{profileData.name}</div>
-                </div>
-              </div>
-
-              {/* Clean Code card */}
-              <SpotlightCard className="elegant-card p-8 group flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between items-start mb-8">
-                     <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-black">
-                       <Code size={24} />
-                     </div>
-                     <div className="text-zinc-700 font-bold text-xs uppercase tracking-widest group-hover:text-white transition-colors">01</div>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">Problem Solver</h3>
-                  <p className="text-zinc-400 text-sm">Berfokus pada pemecahan masalah kompleks melalui arsitektur sistem yang efisien dan andal.</p>
-                </div>
-                <div className="mt-8 pt-8 border-t border-white/5 flex items-center justify-between">
-                   <span className="text-xs font-bold text-zinc-700 uppercase tracking-widest">Efficiency</span>
-                   <div className="w-24 h-1 bg-zinc-900 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: "95%" }}
-                        className="h-full bg-white"
-                      />
-                   </div>
-                </div>
-              </SpotlightCard>
-            </div>
+      <section id="contact" className="mx-auto max-w-6xl px-6 pt-8 pb-24 md:pt-20 md:pb-32" aria-labelledby="contact-heading">
+        <div className="contact-panel relative isolate grid gap-6 overflow-hidden rounded-3xl border border-[#2b3e35] bg-[#0b110e] p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12 lg:p-10 xl:gap-16 xl:p-12">
+          <div className="contact-veil" aria-hidden="true">
+            <DarkVeil
+              color="#68d5a9"
+              speed={0.18}
+              flow={0.72}
+              rotation={-18}
+              brightness={0.78}
+              sheen={0.36}
+              grain={0.015}
+              fade={0.32}
+              quality={0.4}
+              dpr={1}
+              intro={false}
+              mouseInteraction={false}
+              paused={shouldReduceMotion ?? false}
+            />
           </div>
-        </div>
-      </section>
-
-      {/* Experience - Minimal Timeline */}
-      <section id="experience" className="bg-transparent border-t border-white/5">
-        <div className="section-container">
-          <div className="max-w-3xl">
-            <motion.h2 {...headingReveal} className="text-5xl md:text-7xl font-bold mb-20 tracking-tighter">EXPERIENCE</motion.h2>
-            <div className="space-y-16">
-              {profileData.experience.map((exp, i) => (
-                <motion.div 
-                  key={i} 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, margin: "-100px" }}
-                  transition={{ duration: 0.5, delay: i * 0.15, ease: "easeOut" }}
-                  className="group relative pl-12 border-l border-zinc-800 hover:border-indigo-500/50 transition-colors duration-500"
-                >
-                  <div className="absolute top-0 left-[-6px] w-3 h-3 bg-zinc-800 rounded-full group-hover:bg-indigo-400 group-hover:shadow-[0_0_10px_rgba(129,140,248,0.8)] transition-all duration-500" />
-                  <div className="text-zinc-400 font-bold text-xs mb-2 tracking-widest uppercase">{exp.period}</div>
-                  <h3 className="text-3xl md:text-4xl font-bold mb-4 tracking-tighter">{exp.role} — <span className="text-zinc-400">{exp.company}</span></h3>
-                  <p className="text-zinc-400 text-sm md:text-lg leading-relaxed whitespace-pre-line text-justify">{exp.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="section-container pb-40">
-        <div className="elegant-card p-8 md:p-20 overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[140px] -translate-y-1/2 translate-x-1/2" />
-          
-          <div className="relative z-10 flex flex-col lg:flex-row gap-20">
-            <div className="lg:w-1/2">
-              <motion.h2 {...headingReveal} className="text-5xl md:text-8xl font-black mb-10 tracking-tighter leading-[0.9]">
-                LET'S<br />CONNECT.
-              </motion.h2>
-              <p className="text-zinc-400 text-base md:text-xl mb-10 leading-relaxed max-w-md ">
-                Saya selalu terbuka untuk ide-ide baru, peluang kerja, atau sekadar berdiskusi tentang teknologi.
-              </p>
-              
-              <div className="space-y-10">
-                <div className="group flex items-center gap-6">
-                  <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center border border-white/5 group-hover:border-white/20 group-hover:bg-white group-hover:text-black transition-all duration-500">
-                    <Mail size={24} />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-700 mb-1">Email Me</div>
-                    <a href={`mailto:${profileData.contact.email}`} className="text-lg md:text-2xl font-bold text-white hover:text-zinc-400 transition-colors tracking-tighter break-all">
-                      {profileData.contact.email}
+          <div className="relative min-w-0 pt-2 lg:pt-0">
+            <h2 id="contact-heading" className="mb-5 text-[clamp(2.75rem,9vw,5rem)] leading-[0.9] font-black tracking-[-0.07em] text-zinc-50">
+              LET'S<br />CONNECT.
+            </h2>
+            <p className="mb-6 max-w-sm text-base leading-relaxed text-[#d3e0d8] md:mb-8">
+              Saya selalu terbuka untuk ide baru, peluang kerja, atau diskusi tentang teknologi.
+            </p>
+            <ul className="grid gap-3.5 text-sm font-semibold text-zinc-100 sm:text-base">
+              <li className="flex min-w-0 items-center gap-3">
+                <Mail size={18} className="shrink-0 text-accent-mint" aria-hidden="true" />
+                <a href={`mailto:${profileData.contact.email}`} className="min-w-0 rounded break-all underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint">
+                  {profileData.contact.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MapPin size={18} className="shrink-0 text-accent-mint" aria-hidden="true" />
+                <span>{profileData.contact.location}</span>
+              </li>
+            </ul>
+            <SpotlightCard className="mt-5 max-w-sm rounded-xl border border-mint-line bg-mint-surface p-3.5 focus-within:border-accent-mint/40 md:mt-6">
+              <h3 className="mb-2 text-sm font-bold tracking-normal text-zinc-100">Temui saya di</h3>
+              <ul className="grid grid-cols-2 gap-1">
+                {socials.map(({ label, href, icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium text-zinc-200 transition-colors hover:bg-accent-mint/10 hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint">
+                      <span aria-hidden="true" className="shrink-0 text-accent-mint">{icon}</span>{label}
                     </a>
-                  </div>
-                </div>
-                <div className="group flex items-center gap-6">
-                  <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center border border-white/5 group-hover:border-white/20 group-hover:bg-white group-hover:text-black transition-all duration-500">
-                    <MapPin size={24} />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-700 mb-1">Location</div>
-                    <span className="text-2xl font-bold text-white tracking-tighter">
-                      {profileData.contact.location.toUpperCase()}
-                    </span>
-                  </div>
-                </div>
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
+          </div>
+
+          <form className="relative grid min-w-0 gap-4 rounded-2xl border border-[#34493e] bg-[#111a15] p-4 sm:p-6 lg:p-7" onSubmit={handleContactSubmit}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid min-w-0 gap-2">
+                <label htmlFor="contact-name" className="contact-form-label">Full Name</label>
+                <input id="contact-name" className="contact-form-field" name="name" type="text" autoComplete="name" placeholder="Your name" required />
+              </div>
+              <div className="grid min-w-0 gap-2">
+                <label htmlFor="contact-email" className="contact-form-label">Email Address</label>
+                <input id="contact-email" className="contact-form-field" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
               </div>
             </div>
-
-            <div className="lg:w-1/2">
-              <form className="space-y-8" onSubmit={handleContactSubmit}>
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="space-y-3">
-                    <label className="text-[10px] uppercase tracking-[0.3em] font-black text-zinc-700 ml-1">Full Name</label>
-                    <motion.input 
-                      whileFocus={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.05)", borderColor: "rgba(129,140,248,0.4)" }}
-                      required name="name" type="text" placeholder="JOHN DOE" 
-                      className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-6 focus:border-white/20 outline-none transition-colors text-white font-medium tracking-tight origin-left" 
-                    />
-                  </div>
-                  <div className="space-y-3">
-                    <label className="text-[10px] uppercase tracking-[0.3em] font-black text-zinc-700 ml-1">Email Address</label>
-                    <motion.input 
-                      whileFocus={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.05)", borderColor: "rgba(129,140,248,0.4)" }}
-                      required name="email" type="email" placeholder="HELLO@DOMAIN.COM" 
-                      className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-6 focus:border-white/20 outline-none transition-colors text-white font-medium tracking-tight origin-left" 
-                    />
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <label className="text-[10px] uppercase tracking-[0.3em] font-black text-zinc-700 ml-1">Your Message</label>
-                  <motion.textarea 
-                    whileFocus={{ scale: 1.01, backgroundColor: "rgba(255,255,255,0.05)", borderColor: "rgba(129,140,248,0.4)" }}
-                    required name="message" placeholder="WHAT'S ON YOUR MIND?" rows={6} 
-                    className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-6 focus:border-white/20 outline-none transition-colors text-white font-medium resize-none tracking-tight origin-bottom"
-                  />
-                </div>
-                <MagneticElement className="mt-4">
-                  <ShimmerButton type="submit" className="w-full text-xl py-6 font-bold tracking-widest text-white">
-                    SEND MESSAGE
-                  </ShimmerButton>
-                </MagneticElement>
-              </form>
+            <div className="grid gap-2">
+              <label htmlFor="contact-message" className="contact-form-label">Your Message</label>
+              <textarea id="contact-message" className="contact-form-field resize-y" name="message" rows={3} placeholder="What's on your mind?" required />
             </div>
-          </div>
+            <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 justify-self-start rounded-lg bg-accent-mint px-5 py-3 text-sm font-bold text-[#101612] transition-colors hover:bg-[#d2fbe8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint">
+              Send Message <ArrowUpRight size={17} aria-hidden="true" />
+            </button>
+          </form>
         </div>
       </section>
 

@@ -1,67 +1,62 @@
-import { motion } from 'framer-motion';
+import { ArrowRight, Code, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../types';
-import { ExternalLink, ArrowRight } from 'lucide-react';
-import { SpotlightCard, ShimmerButton } from './PremiumEffects';
+import SpotlightCard from './SpotlightCard';
 
 interface ProjectCardProps {
   project: Project;
 }
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
+  const headingId = `work-${project.id}`;
+
   return (
-    <motion.div
-      whileHover={{ y: -8, scale: 1.01 }}
-      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className="group rounded-2xl bg-zinc-900 border border-white/5 overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(129,140,248,0.15)] hover:border-indigo-500/20 transition-all duration-500"
-    >
-      <SpotlightCard className="w-full h-full">
-      {/* Project visual */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.05]">
+    <SpotlightCard as="article" aria-labelledby={headingId} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#36383c] bg-[#1b1d20] transition-colors hover:border-[#53675d] focus-within:border-[#53675d]">
+      <div className="relative aspect-video overflow-hidden border-b border-[#36383c]">
         {project.image ? (
           <img
             src={project.image}
             alt={`Tampilan proyek ${project.title}`}
-            className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 scale-100 group-hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]"
           />
         ) : (
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(129,140,248,0.32),transparent_26%),linear-gradient(135deg,#18181b_0%,#09090b_55%,#111827_100%)] p-8 md:p-10 flex flex-col justify-between">
-            <span className="w-fit text-[10px] font-black uppercase tracking-[0.3em] text-indigo-200 border border-indigo-300/20 bg-indigo-300/10 px-3 py-2 rounded-full">Travel & Tourism</span>
-            <div>
-              <p className="text-zinc-400 text-sm mb-3">Business website</p>
-              <p className="text-3xl md:text-4xl text-white font-bold tracking-tighter">Bima Putra<br />Wisata</p>
-            </div>
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-[#222f29] text-accent-mint">
+            <Code size={40} />
           </div>
         )}
       </div>
 
-      {/* Project Info */}
-      <div className="p-10">
-        <div className="flex gap-2 mb-6 flex-wrap">
-          {project.techStack.map((tech) => (
-            <span key={tech} className="text-[10px] font-black tracking-widest uppercase text-zinc-600 bg-white/5 px-3 py-1 rounded-full border border-white/5">
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <h3 id={headingId} className="mb-2 text-[1.35rem] leading-tight tracking-tight text-zinc-50 md:text-2xl">{project.title}</h3>
+        <p className="mb-3.5 text-sm leading-relaxed text-zinc-300 md:text-[0.9375rem]">{project.shortDescription}</p>
+
+        <ul aria-label="Teknologi dan kategori" className="mb-3 flex flex-wrap gap-1.5">
+          {project.techStack.map(tech => (
+            <li key={tech} className="rounded-md border border-[#3b3e43] bg-[#26282b] px-2 py-1 text-xs leading-snug font-medium text-zinc-200">
               {tech}
-            </span>
+            </li>
           ))}
-        </div>
-        <h3 className="text-3xl font-bold mb-4 tracking-tighter text-white group-hover:text-zinc-300 transition-colors">{project.title}</h3>
-        <p className="text-zinc-500 text-lg leading-relaxed mb-8 line-clamp-2">{project.shortDescription}</p>
-        
-        <div className="flex flex-wrap items-center gap-3 mt-4">
-        <Link to={`/project/${project.id}`} className="block w-fit">
-          <ShimmerButton className="px-8 py-4 font-bold tracking-widest text-xs uppercase text-white inline-flex items-center gap-3">
-            View Details <ArrowRight size={16} />
-          </ShimmerButton>
-        </Link>
-        {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Buka ${project.title}`} className="inline-flex items-center gap-2 px-5 py-4 text-xs font-bold tracking-widest uppercase text-zinc-300 hover:text-white transition-colors">
-            Visit Site <ExternalLink size={15} />
-          </a>
-        )}
+        </ul>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-0 border-t border-[#36383c] pt-2 md:gap-x-4">
+          <Link to={`/project/${project.id}`} aria-label={`View details: ${project.title}`} className="inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-bold text-accent-mint underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint">
+            View Details <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit site: ${project.title}`} className="inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium text-zinc-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint">
+              Visit Site <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          )}
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${project.title}`} className="inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium text-zinc-200 underline-offset-4 hover:text-accent-mint hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint">
+              GitHub <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
-      </SpotlightCard>
-    </motion.div>
+    </SpotlightCard>
   );
 };
 

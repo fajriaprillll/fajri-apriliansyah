@@ -209,13 +209,6 @@ export const MagneticElement = ({ children, className = '' }: { children: React.
 };
 
 // 6. Realistic Outer Space Background (Canvas + Nebula)
-export const SpaceBackground = () => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-x-0 top-0 -z-50 h-[48rem] bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.14),transparent_65%)]"
-  />
-);
-
 // 8. Premium Shimmer Button
 export const ShimmerButton = ({ children, className = '', onClick, type = "button" }: any) => {
   return (

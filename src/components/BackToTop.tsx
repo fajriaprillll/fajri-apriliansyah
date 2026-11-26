@@ -35,10 +35,10 @@ const BackToTop = () => {
           whileHover={{ scale: 1.1, y: -2 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 flex items-center justify-center rounded-2xl bg-zinc-900 border border-white/10 text-white shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-indigo-500/40 hover:shadow-[0_8px_32px_rgba(99,102,241,0.2)] transition-colors duration-300 group"
+          className="fixed right-6 bottom-6 z-50 flex size-11 items-center justify-center rounded-xl border border-mint-line bg-mint-surface text-zinc-100 shadow-lg transition-colors hover:border-accent-mint/40 hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint md:right-8 md:bottom-8"
           aria-label="Back to top"
         >
-          <ArrowUp size={18} className="group-hover:text-indigo-400 transition-colors" />
+          <ArrowUp size={18} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Quote, Star } from 'lucide-react';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 
 type Review = {
   id: string;
@@ -20,60 +19,55 @@ const Testimonials = () => {
     const client = supabase;
     if (!client) return;
 
+    const controller = new AbortController();
     const loadReviews = async () => {
-      const { data } = await client
+      const { data, error } = await client
         .from('approved_reviews')
         .select('id, client_name, client_role, client_company, rating, testimonial, project_title')
         .order('published_at', { ascending: false })
-        .limit(6);
+        .limit(6)
+        .abortSignal(controller.signal);
 
-      if (data) setReviews(data as Review[]);
+      if (!controller.signal.aborted && !error && data) {
+        setReviews(data as Review[]);
+      }
     };
 
     void loadReviews();
+    return () => controller.abort();
   }, []);
 
-  if (!isSupabaseConfigured) return null;
+  if (reviews.length === 0) return null;
 
   return (
-    <section id="reviews" className="section-container pt-0" aria-labelledby="reviews-heading">
-      <div className="max-w-2xl mb-12">
-        <h2 id="reviews-heading" className="text-4xl md:text-6xl font-bold tracking-tighter mb-5">CLIENT REVIEWS</h2>
-        <p className="text-zinc-500 text-base md:text-lg">Testimoni dari client yang telah menyetujui publikasi ulasannya.</p>
-      </div>
-      {reviews.length === 0 ? (
-        <div className="border-t border-white/10 pt-8 max-w-xl">
-          <p className="text-zinc-500 leading-relaxed">Testimoni yang telah disetujui akan tampil di sini setelah proyek selesai.</p>
-        </div>
-      ) : (
-      <div className="grid md:grid-cols-2 gap-6">
-        {reviews.map((review, index) => (
-          <motion.article
-            key={review.id}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.35, delay: index * 0.05 }}
-            className="elegant-card p-7 md:p-8"
-          >
-            <div className="flex items-center justify-between gap-4 mb-7">
-              <Quote size={22} className="text-indigo-300" aria-hidden="true" />
-              <div className="flex gap-1 text-indigo-200" aria-label={`${review.rating} dari 5 bintang`}>
-                {Array.from({ length: 5 }).map((_, starIndex) => (
-                  <Star key={starIndex} size={14} fill={starIndex < review.rating ? 'currentColor' : 'none'} className={starIndex < review.rating ? '' : 'text-zinc-700'} />
-                ))}
+    <section id="reviews" className="mx-auto max-w-6xl px-6 pt-2 pb-10 md:pt-0 md:pb-16" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" className="mb-6 text-[clamp(2.125rem,6vw,3.75rem)] leading-none font-black tracking-[-0.06em] md:mb-8">Client Reviews</h2>
+      <div className={reviews.length > 1 ? 'grid gap-4 md:grid-cols-2 md:gap-6' : 'max-w-2xl'}>
+        {reviews.map(review => {
+          const byline = [review.client_role, review.client_company].filter(Boolean).join(' · ');
+
+          return (
+            <figure key={review.id} className="flex min-w-0 flex-col rounded-2xl border border-mint-line bg-mint-surface p-5 md:p-7">
+              <div className="mb-4 flex items-center justify-between gap-4 text-accent-mint">
+                <Quote size={22} aria-hidden="true" />
+                <div role="img" aria-label={`${review.rating} dari 5 bintang`} className="flex items-center gap-1">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} size={15} aria-hidden="true" fill={index < review.rating ? 'currentColor' : 'none'} className={index < review.rating ? '' : 'text-zinc-500'} />
+                  ))}
+                </div>
               </div>
-            </div>
-            <p className="text-zinc-300 leading-relaxed mb-8">“{review.testimonial}”</p>
-            <div className="border-t border-white/5 pt-5">
-              <p className="font-bold text-white">{review.client_name}</p>
-              <p className="text-sm text-zinc-500 mt-1">{[review.client_role, review.client_company].filter(Boolean).join(', ') || review.project_title}</p>
-              <p className="text-xs text-indigo-200/70 mt-3">{review.project_title}</p>
-            </div>
-          </motion.article>
-        ))}
+              <blockquote className="mb-5 flex-1 leading-relaxed wrap-anywhere whitespace-pre-line text-zinc-200">
+                {review.testimonial}
+              </blockquote>
+              <figcaption className="border-t border-mint-line pt-4 text-sm leading-relaxed wrap-anywhere">
+                <p className="font-bold text-zinc-50">{review.client_name}</p>
+                {byline && <p className="mt-0.5 text-zinc-300">{byline}</p>}
+                <p className="mt-2 font-medium text-accent-mint">{review.project_title}</p>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
-      )}
     </section>
   );
 };
