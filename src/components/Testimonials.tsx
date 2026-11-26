@@ -47,22 +47,22 @@ const Testimonials = () => {
           const byline = [review.client_role, review.client_company].filter(Boolean).join(' · ');
 
           return (
-            <figure key={review.id} className="flex min-w-0 flex-col rounded-2xl border border-mint-line bg-mint-surface p-5 md:p-7">
-              <div className="mb-4 flex items-center justify-between gap-4 text-accent-mint">
+            <figure key={review.id} className="flex min-w-0 flex-col rounded-2xl border border-charcoal-line bg-charcoal-surface p-5 md:p-7">
+              <div className="mb-4 flex items-center justify-between gap-4 text-accent-soft">
                 <Quote size={22} aria-hidden="true" />
                 <div role="img" aria-label={`${review.rating} dari 5 bintang`} className="flex items-center gap-1">
                   {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} size={15} aria-hidden="true" fill={index < review.rating ? 'currentColor' : 'none'} className={index < review.rating ? '' : 'text-zinc-500'} />
+                    <Star key={index} size={15} aria-hidden="true" fill={index < review.rating ? 'currentColor' : 'none'} className={index < review.rating ? '' : 'text-primary0'} />
                   ))}
                 </div>
               </div>
-              <blockquote className="mb-5 flex-1 leading-relaxed wrap-anywhere whitespace-pre-line text-zinc-200">
+              <blockquote className="mb-5 flex-1 leading-relaxed wrap-anywhere whitespace-pre-line text-copy">
                 {review.testimonial}
               </blockquote>
-              <figcaption className="border-t border-mint-line pt-4 text-sm leading-relaxed wrap-anywhere">
-                <p className="font-bold text-zinc-50">{review.client_name}</p>
-                {byline && <p className="mt-0.5 text-zinc-300">{byline}</p>}
-                <p className="mt-2 font-medium text-accent-mint">{review.project_title}</p>
+              <figcaption className="border-t border-charcoal-line pt-4 text-sm leading-relaxed wrap-anywhere">
+                <p className="font-bold text-primary">{review.client_name}</p>
+                {byline && <p className="mt-0.5 text-copy">{byline}</p>}
+                <p className="mt-2 font-medium text-accent-soft">{review.project_title}</p>
               </figcaption>
             </figure>
           );

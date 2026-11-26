@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     id: 'bima-putra-wisata',
     title: 'Bima Putra Wisata',
-    shortDescription: 'Website bisnis untuk Bima Putra Wisata yang menghadirkan informasi layanan perjalanan dalam satu pengalaman web yang mudah diakses.',
+    shortDescription: 'Situs untuk mengenalkan layanan wisata Bima Putra dan memudahkan calon pelanggan menjelajahi pilihan perjalanan.',
     fullDescription: 'Website Bima Putra Wisata merupakan proyek website bisnis di bidang perjalanan dan pariwisata. Proyek ini menempatkan informasi layanan serta identitas bisnis dalam kanal digital yang dapat diakses calon pelanggan.\n\nCatatan: Detail stack dan fitur internal tidak dicantumkan agar portofolio tetap akurat terhadap informasi yang dapat diverifikasi secara publik.',
     image: '/projects/bima-putra-wisata.png',
     techStack: ['Business Website', 'Travel & Tourism'],
@@ -18,7 +18,7 @@ export const projects: Project[] = [
   {
     id: 'biam-learning',
     title: 'Halo Biam!',
-    shortDescription: 'Aplikasi kuis edukasi anak dengan arsitektur state terpusat dan logika scoring independen.',
+    shortDescription: 'Kuis interaktif untuk anak dengan penyimpanan progres dan penghitungan skor.',
     fullDescription: 'Problem: Aplikasi kuis tradisional sering mengalami state-loss (data hilang) saat refresh dan memiliki struktur data soal yang sulit di-maintain secara dinamis.\n\nSolution: Membangun arsitektur state terpusat untuk menyimpan progress user dan skor secara persisten. Merancang skema data soal (JSON) yang modular sehingga penambahan tipe soal baru tidak merusak logika scoring utama. Memisahkan logika kalkulasi skor murni dari layer UI.\n\nResult: Menghasilkan alur kuis yang bug-free dengan performa rendering yang stabil, siap untuk dihubungkan dengan database backend kapan saja.',
     image: '/projects/biam.png',
     techStack: ['React', 'Tailwind CSS', 'JavaScript'],
@@ -34,7 +34,7 @@ export const projects: Project[] = [
   {
     id: 'simple-learning',
     title: 'Quiz Master!',
-    shortDescription: 'Platform kuis web dengan client-side validation engine dan payload JSON terskala.',
+    shortDescription: 'Kuis web yang memeriksa jawaban langsung di browser dan memuat soal dari data JSON.',
     fullDescription: 'Problem: Membutuhkan sistem validasi jawaban yang cepat dan tidak bergantung penuh pada response server, serta arsitektur data yang bisa menangani ribuan bank soal secara terstruktur.\n\nSolution: Mengimplementasikan client-side validation engine yang mengevaluasi jawaban secara independen berdasarkan struktur data yang disuntikkan saat inisialisasi. Menggunakan glassmorphism UI dengan optimasi CSS agar repaint/reflow browser tetap seminimal mungkin.\n\nResult: Sistem kuis yang highly-responsive, struktur data scalable yang mendukung berbagai jenis relasi soal-jawaban, dan pengalaman pengguna yang premium tanpa mengorbankan kecepatan akses.',
     image: '/projects/simple.png',
     techStack: ['React', 'JavaScript', 'Tailwind CSS'],

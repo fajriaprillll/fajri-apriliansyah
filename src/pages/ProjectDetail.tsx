@@ -15,7 +15,7 @@ const ProjectDetail = () => {
 
   if (!project) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center bg-black">
+      <div className="min-h-dvh flex flex-col items-center justify-center bg-background">
         <h1 className="text-4xl font-bold mb-4 tracking-tighter">Project Not Found</h1>
         <Link to="/" className="btn-elegant">Back to Home</Link>
       </div>
@@ -32,7 +32,7 @@ const ProjectDetail = () => {
       <div className="section-container">
         <button 
           onClick={() => navigate(-1)} 
-          className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors mb-20 text-xs font-black uppercase tracking-[0.3em]"
+          className="flex items-center gap-2 text-primary0 hover:text-primary transition-colors mb-20 text-xs font-black uppercase tracking-[0.3em]"
         >
           <ArrowLeft size={16} /> Back to Work
         </button>
@@ -42,13 +42,13 @@ const ProjectDetail = () => {
             <div>
               <div className="flex gap-3 mb-8 flex-wrap">
                 {project.techStack.map((tech) => (
-                  <span key={tech} className="text-[10px] font-black tracking-widest uppercase text-zinc-500 px-4 py-1.5 bg-white/5 rounded-full border border-white/5">
+                  <span key={tech} className="text-[10px] font-black tracking-widest uppercase text-primary0 px-4 py-1.5 bg-white/5 rounded-full border border-charcoal-line">
                     {tech}
                   </span>
                 ))}
               </div>
               <h1 className="text-6xl md:text-8xl font-black mb-10 leading-[0.9] tracking-tighter text-gradient">{project.title.toUpperCase()}</h1>
-              <p className="text-xl text-zinc-400 leading-relaxed font-medium whitespace-pre-line">
+              <p className="text-xl text-muted leading-relaxed font-medium whitespace-pre-line">
                 {project.fullDescription}
               </p>
               
@@ -66,12 +66,12 @@ const ProjectDetail = () => {
               </div>
             </div>
 
-            <div className="space-y-8 pt-12 border-t border-white/5">
+            <div className="space-y-8 pt-12 border-t border-charcoal-line">
               <h3 className="text-3xl font-bold tracking-tighter">KEY FEATURES</h3>
               <ul className="grid gap-6">
                 {project.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-4 text-zinc-400 group">
-                    <CheckCircle2 className="text-white mt-1 shrink-0 opacity-20 group-hover:opacity-100 transition-opacity" size={20} />
+                  <li key={idx} className="flex items-start gap-4 text-muted group">
+                    <CheckCircle2 className="text-primary mt-1 shrink-0 opacity-20 group-hover:opacity-100 transition-opacity" size={20} />
                     <span className="text-lg">{feature}</span>
                   </li>
                 ))}
@@ -89,13 +89,13 @@ const ProjectDetail = () => {
               {project.image ? (
                 <img src={project.image} alt={`Tampilan proyek ${project.title}`} className="w-full h-auto object-cover opacity-80" />
               ) : (
-                <div className="flex aspect-[16/10] flex-col justify-between bg-[radial-gradient(circle_at_75%_20%,rgba(104,213,169,0.22),transparent_28%),linear-gradient(135deg,#18181b_0%,#09090b_55%,#13241b_100%)] p-10">
-                  <span className="w-fit rounded-full border border-accent-mint/30 bg-accent-mint/10 px-3 py-2 text-[10px] font-black tracking-[0.3em] text-accent-mint uppercase">Travel & Tourism</span>
-                  <p className="text-4xl md:text-5xl text-white font-bold tracking-tighter">Bima Putra<br />Wisata</p>
+                <div className="flex aspect-[16/10] flex-col justify-between bg-gradient-to-br from-[#e9e9e4] to-[#fafaf8] p-10">
+                  <span className="w-fit rounded-full border border-accent-soft/30 bg-accent-soft/10 px-3 py-2 text-[10px] font-black tracking-[0.3em] text-accent-soft uppercase">Travel & Tourism</span>
+                  <p className="text-4xl md:text-5xl text-primary font-bold tracking-tighter">Bima Putra<br />Wisata</p>
                 </div>
               )}
-              <div className="p-12 bg-zinc-950/50">
-                <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">
+              <div className="p-8 bg-charcoal-surface md:p-12">
+                <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-[0.3em] text-muted">
                   <span>Project Archetype</span>
                   <span>{new Date().getFullYear()}</span>
                 </div>

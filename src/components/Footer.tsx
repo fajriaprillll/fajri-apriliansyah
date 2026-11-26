@@ -31,10 +31,10 @@ const ExternalIcon = () => (
 
 // ── Shared socials data ─────────────────────────────────────────
 export const socials = [
-  { label: 'GitHub', href: profileData.contact.github, icon: <GithubIcon />, color: '#ffffff' },
-  { label: 'LinkedIn', href: profileData.contact.linkedin, icon: <LinkedInIcon />, color: '#0a66c2' },
-  { label: 'Instagram', href: `https://instagram.com/${profileData.contact.instagram.replace('@', '')}`, icon: <InstagramIcon />, color: '#e1306c' },
-  { label: 'TikTok', href: `https://tiktok.com/${profileData.contact.tiktok}`, icon: <TikTokIcon />, color: '#ff0050' },
+  { label: 'GitHub', href: profileData.contact.github, icon: <GithubIcon />, color: '#151515' },
+  { label: 'LinkedIn', href: profileData.contact.linkedin, icon: <LinkedInIcon />, color: '#151515' },
+  { label: 'Instagram', href: `https://instagram.com/${profileData.contact.instagram.replace('@', '')}`, icon: <InstagramIcon />, color: '#151515' },
+  { label: 'TikTok', href: `https://tiktok.com/${profileData.contact.tiktok}`, icon: <TikTokIcon />, color: '#151515' },
 ];
 
 // ── Floating Sidebar ────────────────────────────────────────────
@@ -74,19 +74,19 @@ const SocialItem = ({ label, href, icon, color }: typeof socials[0]) => {
             {clicked ? (
               // Confirm state
               <div
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.5)] cursor-pointer select-none"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface border border-charcoal-line shadow-[0_4px_24px_rgba(0,0,0,0.05)] cursor-pointer select-none"
                 onClick={handleClick}
                 style={{ boxShadow: `0 0 20px -4px ${color}40` }}
               >
-                <span className="text-[11px] font-black uppercase tracking-widest text-white">
+                <span className="text-[11px] font-black uppercase tracking-widest text-primary">
                   Visit {label}
                 </span>
                 <ExternalIcon />
               </div>
             ) : (
               // Hover tooltip
-              <div className="px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/[0.07] shadow-lg">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">
+              <div className="px-3 py-1.5 rounded-lg bg-surface border border-charcoal-line shadow-lg">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted">
                   {label}
                 </span>
               </div>
@@ -103,8 +103,8 @@ const SocialItem = ({ label, href, icon, color }: typeof socials[0]) => {
         animate={clicked ? { scale: 1.1 } : { scale: 1 }}
         className="w-9 h-9 flex items-center justify-center rounded-xl backdrop-blur-md border transition-all duration-300"
         style={{
-          backgroundColor: clicked ? `${color}18` : 'rgba(255,255,255,0.03)',
-          borderColor: clicked ? `${color}60` : 'rgba(255,255,255,0.06)',
+          backgroundColor: clicked ? `${color}18` : '#ffffff',
+          borderColor: clicked ? `${color}60` : 'rgba(20,20,20,0.1)',
           color: clicked ? color : '#71717a',
         }}
       >
@@ -130,30 +130,30 @@ export const SocialSidebar = () => (
 
 // ── Footer ──────────────────────────────────────────────────────
 const Footer = () => (
-  <footer className="border-t border-white/[0.05] py-16 bg-transparent">
+  <footer className="border-t border-charcoal-line py-16 bg-transparent">
     <div className="section-container flex flex-col md:flex-row justify-between items-start md:items-center gap-10 md:gap-16">
       {/* Branding */}
       <div className="max-w-sm flex-1">
-        <h3 className="text-2xl md:text-3xl font-black mb-4 tracking-tighter text-white">
+        <h3 className="text-2xl md:text-3xl font-black mb-4 tracking-tighter text-primary">
           {profileData.name.toUpperCase()}
         </h3>
-        <p className="text-zinc-600 text-xs md:text-sm leading-relaxed mb-6">
+        <p className="text-muted text-xs md:text-sm leading-relaxed mb-6">
           Fullstack Web Developer — membangun sistem yang solid dari backend hingga tampilan.
         </p>
-        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">
+        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted">
           © {new Date().getFullYear()} ALL RIGHTS RESERVED.
         </p>
       </div>
 
       {/* Branding & Status */}
       <div className="flex flex-col gap-4 md:gap-6 max-w-xs flex-1 md:items-center md:text-center">
-        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">About</div>
-        <p className="text-xl md:text-2xl font-bold tracking-tighter text-white leading-snug">
+        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-muted">About</div>
+        <p className="text-xl md:text-2xl font-bold tracking-tighter text-primary leading-snug">
           Saya bangun sistem,<br />bukan sekadar tampilan.
         </p>
         <div className="flex items-center gap-2.5 justify-start md:justify-center">
-          <span className="size-2 shrink-0 rounded-full bg-accent-mint" aria-hidden="true" />
-          <span className="text-xs font-semibold tracking-wide text-zinc-300">
+          <span className="size-2 shrink-0 rounded-full bg-accent-soft" aria-hidden="true" />
+          <span className="text-xs font-semibold tracking-wide text-copy">
             Currently at Hyundai Adisucipto · Active Development
           </span>
         </div>
@@ -161,16 +161,16 @@ const Footer = () => (
 
       {/* Location */}
       <div className="flex flex-col gap-4">
-        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700 mb-2">Location</div>
-        <div className="text-xl font-bold tracking-tighter text-white">
+        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-muted mb-2">Location</div>
+        <div className="text-xl font-bold tracking-tighter text-primary">
           {profileData.contact.location.toUpperCase()}
         </div>
-        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Enterprise Solutions Focus</div>
+        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-muted">Enterprise Solutions Focus</div>
         <motion.a
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           href={`mailto:${profileData.contact.email}`}
-          className="mt-4 text-[11px] font-black uppercase tracking-[0.15em] text-zinc-600 hover:text-white transition-colors border-b border-zinc-800 hover:border-white pb-1 w-fit origin-left"
+          className="mt-4 text-[11px] font-black uppercase tracking-[0.15em] text-muted hover:text-primary transition-colors border-b border-zinc-800 hover:border-white pb-1 w-fit origin-left"
         >
           {profileData.contact.email}
         </motion.a>

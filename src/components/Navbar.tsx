@@ -41,11 +41,11 @@ const NavLink = ({
       onClick={() => scrollToSection(id)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`relative rounded text-xs font-bold tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint ${active ? 'text-accent-mint' : 'text-zinc-300 hover:text-white'}`}
+      className={`relative rounded text-xs font-bold tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft ${active ? 'text-accent-soft' : 'text-copy hover:text-primary'}`}
     >
       {label}
       <motion.span
-        className="absolute -bottom-1 left-0 h-px rounded-full bg-accent-mint"
+        className="absolute -bottom-1 left-0 h-px rounded-full bg-accent-soft"
         animate={{
           width: active || hovered ? '100%' : '0%',
           opacity: active ? 1 : 0.6,
@@ -79,9 +79,9 @@ const WithTooltip = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.88 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.07] whitespace-nowrap pointer-events-none z-50"
+            className="absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-surface border border-charcoal-line whitespace-nowrap pointer-events-none z-50"
           >
-            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-400">
+            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-muted">
               {label}
             </span>
           </motion.div>
@@ -149,19 +149,19 @@ const Navbar = () => {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled ? 'bg-zinc-950 md:bg-black/80 md:backdrop-blur-xl' : 'bg-transparent'}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled ? 'bg-background md:bg-background/85 md:backdrop-blur-xl' : 'bg-transparent'}`}
       style={{
         borderBottom: scrolled
-          ? '1px solid rgba(255,255,255,0.05)'
+          ? '1px solid rgba(20,20,20,0.07)'
           : '1px solid transparent',
-        boxShadow: scrolled ? '0 1px 40px rgba(0,0,0,0.5)' : 'none',
+        boxShadow: scrolled ? '0 1px 40px rgba(0,0,0,0.05)' : 'none',
       }}
     >
       <div className="max-w-6xl mx-auto px-6 h-[68px] flex items-center justify-between">
 
         {/* ── Logo ── */}
-        <Link to="/" aria-label={`${profileData.name} – Beranda`} onClick={() => { if (isHome) window.scrollTo(0, 0); }} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md text-zinc-50 transition-colors hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint">
-          <img src="/favicon.svg" width="36" height="36" alt="" className="size-7 sm:size-8" />
+        <Link to="/" aria-label={`${profileData.name} – Beranda`} onClick={() => { if (isHome) window.scrollTo(0, 0); }} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md text-primary transition-colors hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
+          <img src="/fa-mark.svg" width="36" height="24" alt="" className="h-auto w-8 sm:w-9" />
           <span className="text-[0.9375rem] leading-none font-extrabold tracking-[0.12em] uppercase">Fajri</span>
         </Link>
 
@@ -190,7 +190,7 @@ const Navbar = () => {
                 whileHover={{ scale: 1.04, y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                className={`hidden items-center rounded-full border px-5 py-2.5 text-xs font-bold tracking-wide transition-colors hover:border-accent-mint/50 hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint md:inline-flex ${activeSection === 'contact' ? 'border-accent-mint/50 bg-accent-mint/10 text-accent-mint' : 'border-white/20 text-zinc-100'}`}
+                className={`hidden items-center rounded-full border px-5 py-2.5 text-xs font-bold tracking-wide transition-colors hover:border-accent-soft/50 hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft md:inline-flex ${activeSection === 'contact' ? 'border-accent-soft/50 bg-accent-soft/10 text-accent-soft' : 'border-charcoal-line text-primary'}`}
               >
                 Contact
               </motion.button>
@@ -208,7 +208,7 @@ const Navbar = () => {
               whileHover={{ scale: 1.1, y: -1 }}
               whileTap={{ scale: 0.93 }}
               transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:border-accent-mint/40 hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint"
+              className="flex size-9 items-center justify-center rounded-xl border border-charcoal-line bg-white/[0.04] text-copy transition-colors hover:border-accent-soft/40 hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <FileDown size={17} />
             </motion.a>
@@ -222,7 +222,7 @@ const Navbar = () => {
               whileHover={{ scale: 1.1, y: -1 }}
               whileTap={{ scale: 0.93 }}
               transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              className={`flex size-9 items-center justify-center rounded-xl border transition-colors hover:border-accent-mint/40 hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint ${copied ? 'border-accent-mint/40 bg-accent-mint/10 text-accent-mint' : 'border-white/10 bg-white/[0.04] text-zinc-300'}`}
+              className={`flex size-9 items-center justify-center rounded-xl border transition-colors hover:border-accent-soft/40 hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft ${copied ? 'border-accent-soft/40 bg-accent-soft/10 text-accent-soft' : 'border-charcoal-line bg-white/[0.04] text-copy'}`}
             >
               <AnimatePresence mode="wait">
                 {copied ? (
@@ -263,7 +263,7 @@ const Navbar = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
-            className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200 hover:text-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint"
+            className="flex size-10 items-center justify-center rounded-xl border border-charcoal-line bg-white/[0.04] text-copy hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -279,7 +279,7 @@ const Navbar = () => {
           animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
           exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-40 bg-black/80 flex flex-col items-center justify-center pt-20"
+          className="fixed inset-0 z-40 bg-background/95 flex flex-col items-center justify-center pt-20"
         >
           {isHome && (
             <div className="flex flex-col items-center gap-8">
@@ -290,7 +290,7 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 20 }}
                   onClick={() => handleMobileNavClick(href)}
-                  className={`rounded text-2xl font-black tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint ${activeSection === href ? 'text-accent-mint' : 'text-white'}`}
+                  className={`rounded text-2xl font-black tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft ${activeSection === href ? 'text-accent-soft' : 'text-primary'}`}
                 >
                   {label}
                 </motion.button>
@@ -300,7 +300,7 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 onClick={() => handleMobileNavClick('contact')}
-                className="mt-8 rounded-full border border-accent-mint/50 bg-accent-mint/10 px-8 py-4 text-sm font-black tracking-wide text-accent-mint uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-mint"
+                className="mt-8 rounded-full border border-accent-soft/50 bg-accent-soft/10 px-8 py-4 text-sm font-black tracking-wide text-accent-soft uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
               >
                 Contact Me
               </motion.button>

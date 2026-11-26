@@ -74,9 +74,9 @@ export default function HeroDither() {
 
     const image = context.createImageData(width, height);
     for (let offset = 0; offset < image.data.length; offset += 4) {
-      image.data[offset] = 142;
-      image.data[offset + 1] = 245;
-      image.data[offset + 2] = 202;
+      image.data[offset] = 62;
+      image.data[offset + 1] = 62;
+      image.data[offset + 2] = 59;
     }
     paintDither(context, image);
 

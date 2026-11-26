@@ -1,17 +1,31 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin-variable.woff2') format('woff2');
+}
+
 @theme {
-  --color-background: #000000;
-  --color-surface: #0a0a0a;
-  --color-primary: #ffffff;
+  --color-background: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-primary: #151515;
+  --color-copy: #484848;
+  --color-muted: #606060;
   --color-secondary: #111111;
-  --color-accent-indigo: #6366f1;
-  --color-accent-purple: #a855f7;
-  --color-accent-mint: #b2f6d8;
-  --color-mint-line: #2b3e35;
-  --color-mint-surface: #101612;
+  --color-accent-indigo: #555555;
+  --color-accent-purple: #555555;
+  --color-action: #151515;
+  --color-action-hover: #343434;
+  --color-action-ink: #ffffff;
+  --color-silver: #bcbcb8;
+  --color-accent-soft: #555555;
+  --color-charcoal-line: #dededa;
+  --color-charcoal-surface: #efefec;
   
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Manrope, ui-sans-serif, system-ui, sans-serif;
   
   --animate-float: float 6s ease-in-out infinite;
   --animate-reveal: reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
@@ -28,7 +42,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-zinc-400 antialiased selection:bg-accent-mint/25;
+    @apply bg-background text-copy antialiased selection:bg-accent-soft/20;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
@@ -39,13 +53,119 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tighter text-white;
+    @apply font-bold tracking-tighter text-primary;
   }
 }
 
 @layer components {
+  .bevel-panel {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(135deg, #ffffff, #ffffff 55%, #fafaf8) padding-box,
+      linear-gradient(135deg, #bdbdb8 0%, #e0e0dc 24%, #dededa 60%, #babbb5 100%) border-box;
+    box-shadow: inset 0 1px 0 #fff, 0 5px 18px -12px rgb(20 20 20 / 18%);
+    transition: opacity 560ms ease, transform 560ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .bevel-panel::before,
+  .bevel-panel::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .bevel-panel::before {
+    border: 1px solid rgb(90 90 85 / 4%);
+  }
+
+  .bevel-panel::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--edge-x, 50%) var(--edge-y, 0%), rgb(75 75 70 / 55%), transparent 90%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  .bevel-panel[data-reveal='pending'] { opacity: 0; transform: translateY(14px); }
+  .bevel-panel:focus-within::after { opacity: .7; }
+  .panel-erp {
+    background:
+      linear-gradient(115deg, #ffffff, #fcfcfa 65%, #f3f3ef) padding-box,
+      linear-gradient(130deg, #b0b1aa, #e1e1da 30%, #d7d8d0 65%, #bdbeb7) border-box;
+  }
+  .panel-contact {
+    color-scheme: dark;
+    --color-primary: #f4f4f1;
+    --color-copy: #d1d1cc;
+    --color-muted: #b0b0ab;
+    --color-accent-soft: #ccccca;
+    --color-charcoal-line: #3b3b39;
+    --color-action: #ededE9;
+    --color-action-hover: #ffffff;
+    --color-action-ink: #151515;
+    background:
+      linear-gradient(130deg, #252525, #1d1d1d 50%, #181818) padding-box,
+      linear-gradient(135deg, #787875, #42423e 40%, #686864) border-box;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%), 0 12px 30px -20px rgb(0 0 0 / 30%);
+  }
+  .panel-contact::after { background: radial-gradient(240px circle at var(--edge-x, 50%) var(--edge-y, 0%), rgb(230 230 225 / 70%), transparent 90%); }
+  .section-heading {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+  }
+  .ink-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-transparent bg-action px-5 py-3 text-sm font-semibold text-action-ink transition-colors hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 3px 8px rgb(0 0 0 / 8%);
+  }
+  .project-image { position: relative; }
+  .project-image::after {
+    content: '';
+    position: absolute;
+    inset: -30% -80%;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 12%) 49%, rgb(255 255 255 / 3%) 54%, transparent 62%);
+    transform: translateX(-65%);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .bevel-panel:hover::after { opacity: 1; }
+    .project-card:hover .project-image::after { animation: project-sheen 850ms ease-out both; }
+  }
+  @keyframes project-sheen { to { transform: translateX(65%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bevel-panel[data-reveal='pending'] { opacity: 1; transform: none; }
+  }
+  .portfolio-panel {
+    background: #fff;
+    border: 1px solid #dededa;
+    box-shadow: 0 5px 18px -12px rgb(20 20 20 / 18%);
+  }
+
+  .about-particles {
+    mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+  }
+
+  .panel-inset {
+    border: 1px solid var(--color-charcoal-line);
+    background: #f0f0ed;
+    box-shadow: inset 0 1px 4px rgb(0 0 0 / 4%);
+  }
+  .panel-contact .panel-inset { background: #191919; box-shadow: inset 0 2px 8px rgb(0 0 0 / 15%), 0 1px 0 rgb(255 255 255 / 3%); }
+
+  .project-action {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-charcoal-line bg-[#f4f4f1] px-3.5 text-sm font-semibold text-primary transition-colors hover:border-[#bcbcb6] hover:bg-[#eaeae6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft;
+  }
+
   .portfolio-hero {
-    background: linear-gradient(180deg, #101612, #080b09 68%, #000);
+    background: var(--color-background);
   }
 
   .portfolio-hero-name {
@@ -60,7 +180,7 @@
     position: absolute;
     inset: 2.5rem 0 0;
     pointer-events: none;
-    opacity: 0.58;
+    opacity: 0.24;
     mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 30%) 38%, black 82%);
   }
 
@@ -74,7 +194,7 @@
   @media (min-width: 48rem) {
     .hero-dither {
       inset: 2rem 0 0;
-      opacity: 0.84;
+      opacity: 0.38;
       mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 52%) 42%, black 76%);
     }
 
@@ -88,7 +208,7 @@
     inset: 0 0 auto;
     height: 23rem;
     pointer-events: none;
-    background: radial-gradient(ellipse at 90% 10%, #203c31, transparent 70%);
+    background: radial-gradient(ellipse at 90% 10%, #454543, transparent 70%);
     mask-image: linear-gradient(black 62%, transparent);
   }
 
@@ -96,7 +216,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgb(8 15 11 / 36%), transparent 85%);
+    background: linear-gradient(90deg, rgb(24 24 24 / 42%), transparent 85%);
   }
 
   @media (min-width: 64rem) {
@@ -108,7 +228,7 @@
   }
 
   .contact-form-label {
-    @apply text-sm font-semibold text-zinc-100;
+    @apply text-sm font-medium text-copy;
   }
 
   .spotlight-card {
@@ -124,7 +244,7 @@
       z-index: 1;
       padding: 1px;
       border-radius: inherit;
-      background: radial-gradient(170px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgb(178 246 216 / 70%), transparent 92%);
+      background: radial-gradient(170px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgb(190 190 186 / 60%), transparent 92%);
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
       opacity: 0;
@@ -172,19 +292,19 @@
   }
 
   .contact-form-field {
-    @apply min-h-12 w-full min-w-0 rounded-lg border border-[#3b5146] bg-[#0a100d] px-3 py-2.5 text-base leading-relaxed text-zinc-50 placeholder:text-[#a7b7ac] focus-visible:border-accent-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-mint;
+    @apply min-h-12 w-full min-w-0 rounded-xl border border-charcoal-line bg-[#121212] px-4 py-3 text-base leading-relaxed text-primary shadow-inner transition-colors hover:border-[#777773] placeholder:text-[#a4a4a0] focus-visible:border-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft;
   }
 
   .elegant-card {
-    @apply rounded-3xl border border-mint-line bg-surface transition-colors duration-300 hover:border-accent-mint/30;
+    @apply rounded-3xl border border-charcoal-line bg-surface transition-colors duration-300 hover:border-accent-soft/30;
   }
 
   .btn-elegant {
-    @apply bg-white text-black px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)];
+    @apply bg-action text-action-ink px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-action-hover active:scale-95;
   }
 
   .btn-elegant-outline {
-    @apply border border-white/10 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-white/5 hover:border-white/30;
+    @apply border border-charcoal-line text-primary px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-black/5 hover:border-black/30;
   }
 
   .section-container {
@@ -192,15 +312,15 @@
   }
 
   .text-gradient {
-    @apply bg-gradient-to-b from-white to-white/40 bg-clip-text text-transparent;
+    @apply bg-gradient-to-b from-[#151515] to-[#606060] bg-clip-text text-transparent;
   }
 
   .review-label {
-    @apply block text-sm font-semibold text-zinc-300 mb-2;
+    @apply block text-sm font-semibold text-copy mb-2;
   }
 
   .review-input {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-indigo-300/60 focus:bg-white/[0.05];
+    @apply w-full rounded-2xl border border-charcoal-line bg-surface px-5 py-4 text-primary outline-none transition-colors placeholder:text-muted focus:border-accent-soft focus:outline-2 focus:outline-offset-2 focus:outline-accent-soft;
   }
 }
 
@@ -219,11 +339,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-black;
+  @apply bg-background;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+  @apply bg-[#c3c3bd] rounded-full hover:bg-[#969690] transition-colors;
 }
 
 /* Elegant Grain Overlay */

@@ -52,30 +52,30 @@ const ReviewPage = () => {
   };
 
   if (!isSupabaseConfigured) return <ReviewShell><Notice title="Review belum aktif" text="Sistem review sedang disiapkan. Silakan hubungi Fajri melalui email untuk memberikan testimoni." /></ReviewShell>;
-  if (loading) return <ReviewShell><div className="flex items-center gap-3 text-zinc-400"><LoaderCircle className="animate-spin" size={20} /> Memeriksa undangan...</div></ReviewShell>;
+  if (loading) return <ReviewShell><div className="flex items-center gap-3 text-muted"><LoaderCircle className="animate-spin" size={20} /> Memeriksa undangan...</div></ReviewShell>;
   if (!invite?.is_valid) return <ReviewShell><Notice title="Link review tidak valid" text="Link ini mungkin sudah dipakai atau masa berlakunya telah berakhir." /></ReviewShell>;
   if (status === 'success') return <ReviewShell><Notice title="Terima kasih" text="Review kamu sudah diterima dan akan ditinjau sebelum dipublikasikan." success /></ReviewShell>;
 
   return (
     <ReviewShell>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-200 mb-4">Client review</p>
-      <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-5">Bagikan pengalamanmu.</h1>
-      <p className="text-zinc-400 leading-relaxed mb-9">Review ini untuk proyek <span className="text-white font-semibold">{invite.project_title}</span>. Link ini hanya berlaku untuk satu pengiriman.</p>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-soft mb-4">Client review</p>
+      <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-primary mb-5">Bagikan pengalamanmu.</h1>
+      <p className="text-muted leading-relaxed mb-9">Review ini untuk proyek <span className="text-primary font-semibold">{invite.project_title}</span>. Link ini hanya berlaku untuk satu pengiriman.</p>
 
       <form onSubmit={submitReview} className="space-y-6">
-          <fieldset><legend className="text-sm font-semibold text-zinc-300 mb-3">Penilaian keseluruhan</legend><div className="flex gap-2">{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => setRating(value)} className="p-2 text-indigo-200 hover:text-white" aria-label={`${value} bintang`}><Star size={26} fill={value <= rating ? 'currentColor' : 'none'} className={value <= rating ? '' : 'text-zinc-700'} /></button>)}</div></fieldset>
+          <fieldset><legend className="text-sm font-semibold text-copy mb-3">Penilaian keseluruhan</legend><div className="flex gap-2">{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => setRating(value)} className="p-2 text-accent-soft hover:text-primary" aria-label={`${value} bintang`}><Star size={26} fill={value <= rating ? 'currentColor' : 'none'} className={value <= rating ? '' : 'text-muted'} /></button>)}</div></fieldset>
           <div className="grid md:grid-cols-2 gap-5"><Field label="Nama" value={name} setValue={setName} required /><Field label="Jabatan" value={role} setValue={setRole} optional /><Field label="Perusahaan" value={company} setValue={setCompany} optional /></div>
           <div><label className="review-label" htmlFor="testimonial">Testimoni</label><textarea id="testimonial" required rows={5} minLength={20} maxLength={800} value={testimonial} onChange={(event) => setTestimonial(event.target.value)} className="review-input resize-y" placeholder="Ceritakan pengalaman bekerja sama dalam proyek ini." /></div>
-          <label className="flex items-start gap-3 text-sm text-zinc-400 cursor-pointer"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-indigo-400" />Saya mengizinkan testimoni ini ditampilkan di portofolio setelah disetujui.</label>
-          {status === 'error' && <p className="text-sm text-rose-300">{message}</p>}
+          <label className="flex items-start gap-3 text-sm text-muted cursor-pointer"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-[#151515]" />Saya mengizinkan testimoni ini ditampilkan di portofolio setelah disetujui.</label>
+          {status === 'error' && <p className="text-sm text-rose-700">{message}</p>}
           <button type="submit" disabled={status === 'submitting'} className="btn-elegant w-full disabled:opacity-60">{status === 'submitting' ? 'Mengirim review...' : 'Kirim review'}</button>
       </form>
     </ReviewShell>
   );
 };
 
-const Field = ({ label, value, setValue, required = false, optional = false }: { label: string; value: string; setValue: (value: string) => void; required?: boolean; optional?: boolean }) => <div><label className="review-label">{label}{optional && <span className="ml-2 text-xs font-normal text-zinc-500">(opsional)</span>}</label><input required={required} value={value} onChange={(event) => setValue(event.target.value)} className="review-input" /></div>;
-const Notice = ({ title, text, success = false }: { title: string; text: string; success?: boolean }) => <div><CheckCircle2 className={success ? 'text-emerald-300 mb-5' : 'text-zinc-500 mb-5'} size={32} /><h1 className="text-3xl font-bold text-white mb-3">{title}</h1><p className="text-zinc-400 leading-relaxed mb-8">{text}</p><Link to="/" className="btn-elegant inline-block">Kembali ke portofolio</Link></div>;
+const Field = ({ label, value, setValue, required = false, optional = false }: { label: string; value: string; setValue: (value: string) => void; required?: boolean; optional?: boolean }) => <div><label className="review-label">{label}{optional && <span className="ml-2 text-xs font-normal text-primary0">(opsional)</span>}</label><input required={required} value={value} onChange={(event) => setValue(event.target.value)} className="review-input" /></div>;
+const Notice = ({ title, text, success = false }: { title: string; text: string; success?: boolean }) => <div><CheckCircle2 className={success ? 'text-emerald-700 mb-5' : 'text-primary0 mb-5'} size={32} /><h1 className="text-3xl font-bold text-primary mb-3">{title}</h1><p className="text-muted leading-relaxed mb-8">{text}</p><Link to="/" className="btn-elegant inline-block">Kembali ke portofolio</Link></div>;
 const ReviewShell = ({ children }: { children: React.ReactNode }) => <main className="relative z-10 min-h-[100dvh] px-6 py-24 flex items-center justify-center"><section className="w-full max-w-2xl elegant-card p-7 md:p-12">{children}</section></main>;
 
 export default ReviewPage;

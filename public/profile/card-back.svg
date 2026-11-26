@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1125" viewBox="0 0 800 1125">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#282828"/><stop offset="1" stop-color="#151515"/></linearGradient></defs>
+<rect width="800" height="1125" fill="url(#bg)"/>
+<rect x="38" y="38" width="724" height="1049" rx="28" fill="none" stroke="#bcbcb8" stroke-opacity=".24"/>
+<g transform="translate(160 320) scale(4.8)"><path fill="#c9c9c4" fill-rule="evenodd" d="M9 71 25 27h37l-5.5 10H32.7l-2.9 8.2h25.5L68.2 27h11.5L92 71H79.5l-2.4-10H57.4l-6.1 10H37.7l10.6-16H26.5L21 71Zm54-19.4h11.8l-3.2-12.8Z"/></g>
+<text x="400" y="780" text-anchor="middle" fill="#f4f4f1" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="4">FAJRI APRILIANSYAH</text>
+<text x="400" y="831" text-anchor="middle" fill="#bcbcb8" font-family="Arial,sans-serif" font-size="24">Behind the Code</text>
+</svg>

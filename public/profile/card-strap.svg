@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120">
+<rect width="1200" height="120" fill="#303030"/>
+<path d="M0 9H1200M0 111H1200" stroke="#777773" stroke-opacity=".5" stroke-dasharray="5 5"/>
+<text x="60" y="76" fill="#c9c9c4" font-family="Arial,sans-serif" font-weight="700" font-size="40" letter-spacing="7">FAJRI APRILIANSYAH / DEVELOPER</text>
+</svg>
